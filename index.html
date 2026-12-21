@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTE 25% Admission Pack Verifier — BharatGen Patram Innovision Track 1</title>
+<style>
+  :root { --navy: #0B1F3A; --saffron: #E67E22; --teal: #0F766E; --bg: #F8FAFC; --card: #FFFFFF; --ink: #0F172A; --muted: #475569; --border: #E2E8F0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  header { background: linear-gradient(135deg, var(--navy) 0%, #15315B 100%); color: #fff; padding: 48px 24px 40px; border-bottom: 4px solid var(--saffron); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .badge { display: inline-block; background: rgba(230,126,34,0.18); color: #FDBA74; border: 1px solid rgba(230,126,34,0.45); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 0.03em; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sub { font-size: 17px; color: #CBD5E1; max-width: 780px; margin-bottom: 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; transition: transform .12s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--saffron); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  main { padding: 36px 24px 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; border-top: 3px solid var(--teal); }
+  .kpi.warn { border-top-color: var(--saffron); }
+  .kpi-val { font-size: 30px; font-weight: 800; color: var(--navy); }
+  .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  h2 { font-size: 21px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+  video { width: 100%; border-radius: 10px; background: #000; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { background: #F1F5F9; color: var(--navy); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .charts img, .full-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+  @media (max-width: 760px) { .charts { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">Patram Innovision Hackathon · Track 1: Paperwork on Autopilot (No-Code)</span>
+    <h1>RTE 25% Admission Pack Verifier</h1>
+    <p class="sub">No-code BharatGen Playground Studio v2 workflow verifying 7-page RTE Section 12(1)(c) admission packs via a 3-way document split, sequential Patram 1.5 extraction, 34 deterministic rules, and 3-branch conditional human review.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#demo-video">Watch Demo Video (1080p)</a>
+      <a class="btn btn-teal" href="https://github.com/tungbengpx1234-prog/bharatgen-rte25-verifier/releases/download/v1.0.0/RTE25_Patram_Track1_Deck.pdf">Download 10-Slide Deck (PDF)</a>
+      <a class="btn btn-ghost" href="workflow/rte25_studio_v2.json" download>Download Studio v2 JSON</a>
+      <a class="btn btn-ghost" href="https://github.com/tungbengpx1234-prog/bharatgen-rte25-verifier">GitHub Repository</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <div class="kpi"><div class="kpi-val">24 / 24</div><div class="kpi-lbl">Live BharatGen Playground runs completed (15 credits/pack)</div></div>
+      <div class="kpi"><div class="kpi-val">87.5%</div><div class="kpi-lbl">Review-branch accuracy (21/24 · Macro-F1 0.8279)</div></div>
+      <div class="kpi"><div class="kpi-val">0.0%</div><div class="kpi-lbl">False rejection rate (0/6 PASS) &amp; Hard-FAIL auto-approval (0/12)</div></div>
+      <div class="kpi warn"><div class="kpi-val">99.3%</div><div class="kpi-lbl">Field extraction accuracy across 746 compared fields</div></div>
+    </div>
+
+    <div class="card" id="demo-video">
+      <h2>Live Demo Video (≤3 min, 1080p)</h2>
+      <video controls preload="metadata" poster="charts/architecture_diagram.png">
+        <source src="https://github.com/tungbengpx1234-prog/bharatgen-rte25-verifier/releases/download/v1.0.0/RTE25_Patram_Demo.mp4" type="video/mp4">
+        Your browser does not support HTML5 video. <a href="https://github.com/tungbengpx1234-prog/bharatgen-rte25-verifier/releases/download/v1.0.0/RTE25_Patram_Demo.mp4">Download MP4 directly</a>.
+      </video>
+    </div>
+
+    <div class="card">
+      <h2>Live Empirical Ablation on BharatGen Playground</h2>
+      <table>
+        <thead><tr><th>Architecture</th><th>Input Split</th><th>Live Playground Result</th><th>Runnable</th><th>Accuracy</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Naive 1-Way</strong></td><td>Full 7-page merged PDF</td><td><code>HTTP 400</code>: "A question can include up to 4 pages."</td><td>0 / 24</td><td>Cannot run</td></tr>
+          <tr><td><strong>Naive 2-Way</strong></td><td>4 + 3 pages</td><td><code>HTTP 409</code>: "This chat has filled the model's context."</td><td>0 / 6</td><td>Context overflow</td></tr>
+          <tr><td><strong>Flagship 3-Way + 34-Rule Check</strong></td><td>2 + 2 + 3 pages (<code>e1 → e2 → e3 → c1</code>)</td><td>All 24 cases completed cleanly (330/1,000 credits left)</td><td><strong>24 / 24</strong></td><td><strong>21/24 (87.5%)</strong> Review / 20/24 Check</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Workflow Architecture &amp; Audited Results</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">Patram 1.5 only extracts structured fields; eligibility, cross-document consistency, and human-review routing are enforced by 34 deterministic rules.</p>
+      <img class="full-img" src="charts/architecture_diagram.png" alt="Architecture diagram" style="margin-bottom:18px;">
+      <div class="charts">
+        <img src="charts/confusion_matrix_live_24.png" alt="Confusion matrix">
+        <img src="charts/safety_metrics_live_24.png" alt="Safety metrics">
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Tung Luu (Tung's Team) · BharatGen Patram Innovision Hackathon Track 1 · All test packs are 100% synthetic.</footer>
+</body>
+</html>

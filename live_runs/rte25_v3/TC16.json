@@ -1,0 +1,452 @@
+{
+  "workflow": "RTE 25% Admission Pack Verifier (Studio v2, three document parts)",
+  "ranAt": "2026-12-21T02:58:15.645Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "1 of 34 checks failed: Read the application form: residence_ward is the same name as Read residence, category and self-declaration: residence_proof_ward."
+    },
+    "rules": [
+      {
+        "id": "r01",
+        "label": "R01 Birth proof present and is a birth record equals true",
+        "status": "pass",
+        "detail": "R01 Birth proof present and is a birth record is true."
+      },
+      {
+        "id": "r02",
+        "label": "R02 Income certificate present equals true",
+        "status": "pass",
+        "detail": "R02 Income certificate present is true."
+      },
+      {
+        "id": "r03",
+        "label": "R03 Residence proof present equals true",
+        "status": "pass",
+        "detail": "R03 Residence proof present is true."
+      },
+      {
+        "id": "r04",
+        "label": "R04 Self-declaration present equals true",
+        "status": "pass",
+        "detail": "R04 Self-declaration present is true."
+      },
+      {
+        "id": "r06",
+        "label": "Read the application form: child_name is the same name as Read the birth proof and income certificate: birth_child_name",
+        "status": "pass",
+        "detail": "Read the application form: child_name (Tanvi Shinde) and Read the birth proof and income certificate: birth_child_name (Tanvi Shinde) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "r07",
+        "label": "Read the application form: dob matches Read the birth proof and income certificate: birth_dob",
+        "status": "pass",
+        "detail": "Read the application form: dob and Read the birth proof and income certificate: birth_dob agree: 19/09/2019."
+      },
+      {
+        "id": "r08",
+        "label": "Read the birth proof and income certificate: income_holder_name is the same name as Read the application form: father_name",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_holder_name (Ganesh Shinde) and Read the application form: father_name (Ganesh Shinde) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "r10",
+        "label": "Read residence, category and self-declaration: declaration_child_name is the same name as Read the application form: child_name",
+        "status": "pass",
+        "detail": "Read residence, category and self-declaration: declaration_child_name (Tanvi Shinde) and Read the application form: child_name (Tanvi Shinde) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "r11",
+        "label": "Read the birth proof and income certificate: birth_dob: age at least 6 years",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: birth_dob is 19/09/2019: 7 years old, at least 6 years."
+      },
+      {
+        "id": "r12",
+        "label": "R12 Age: child has not completed 8 years on 31/03/2027 (born on or after 01/04/2019) equals true",
+        "status": "pass",
+        "detail": "R12 Age: child has not completed 8 years on 31/03/2027 (born on or after 01/04/2019) is true."
+      },
+      {
+        "id": "r13",
+        "label": "R13 EWS: annual family income on the income certificate within the state ceiling equals true",
+        "status": "pass",
+        "detail": "R13 EWS: annual family income on the income certificate within the state ceiling is true."
+      },
+      {
+        "id": "r14",
+        "label": "R14 EWS: income declared on the application within the state ceiling equals true",
+        "status": "pass",
+        "detail": "R14 EWS: income declared on the application within the state ceiling is true."
+      },
+      {
+        "id": "r15",
+        "label": "R15 Income certificate still valid on the application date equals true",
+        "status": "pass",
+        "detail": "R15 Income certificate still valid on the application date is true."
+      },
+      {
+        "id": "r16",
+        "label": "R16 Income certificate issued on or before the application date equals true",
+        "status": "pass",
+        "detail": "R16 Income certificate issued on or before the application date is true."
+      },
+      {
+        "id": "r17",
+        "label": "R17 Residence within 3 km of the school equals true",
+        "status": "pass",
+        "detail": "R17 Residence within 3 km of the school is true."
+      },
+      {
+        "id": "r18",
+        "label": "Read the application form: residence_ward is the same name as Read residence, category and self-declaration: residence_proof_ward",
+        "status": "fail",
+        "detail": "Read the application form: residence_ward (Ward 62 - Andheri West) and Read residence, category and self-declaration: residence_proof_ward (Ward 88 – Borivali East) are 25% alike, below the 85% needed."
+      },
+      {
+        "id": "r19",
+        "label": "R19 DG: category certificate matches the category claimed equals true",
+        "status": "pass",
+        "detail": "R19 DG: category certificate matches the category claimed is true."
+      },
+      {
+        "id": "r20",
+        "label": "R20 DG: category certificate present equals true",
+        "status": "pass",
+        "detail": "R20 DG: category certificate present is true."
+      },
+      {
+        "id": "r09",
+        "label": "Read the birth proof and income certificate: income_child_name is the same name as Read the application form: child_name",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_child_name (Tanvi Shinde) and Read the application form: child_name (Tanvi Shinde) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "q03",
+        "label": "Read the birth proof and income certificate: birth_legible equals true",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: birth_legible is true."
+      },
+      {
+        "id": "q04",
+        "label": "Read the birth proof and income certificate: income_legible equals true",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_legible is true."
+      },
+      {
+        "id": "q05",
+        "label": "Read the birth proof and income certificate: income_stamp_over_text equals false",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_stamp_over_text is false."
+      },
+      {
+        "id": "q06",
+        "label": "Read the birth proof and income certificate: income_signed equals true",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_signed is true."
+      },
+      {
+        "id": "q07",
+        "label": "Read the birth proof and income certificate: income_sealed equals true",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_sealed is true."
+      },
+      {
+        "id": "q08",
+        "label": "Read residence, category and self-declaration: declaration_signed equals true",
+        "status": "pass",
+        "detail": "Read residence, category and self-declaration: declaration_signed is true."
+      },
+      {
+        "id": "q09",
+        "label": "Read the application form: dob matches Read residence, category and self-declaration: declaration_child_dob",
+        "status": "pass",
+        "detail": "Read the application form: dob and Read residence, category and self-declaration: declaration_child_dob agree: 19/09/2019."
+      },
+      {
+        "id": "q10",
+        "label": "Read the birth proof and income certificate: income_annual matches Read the application form: annual_income",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_annual and Read the application form: annual_income agree: 102,000."
+      },
+      {
+        "id": "q11",
+        "label": "Read the birth proof and income certificate: income_handwritten equals false",
+        "status": "pass",
+        "detail": "Read the birth proof and income certificate: income_handwritten is false."
+      },
+      {
+        "id": "q12",
+        "label": "Read residence, category and self-declaration: alteration_signs equals false",
+        "status": "pass",
+        "detail": "Read residence, category and self-declaration: alteration_signs is false."
+      },
+      {
+        "id": "q13",
+        "label": "Read residence, category and self-declaration: pack_pages_complete equals true",
+        "status": "pass",
+        "detail": "Read residence, category and self-declaration: pack_pages_complete is true."
+      },
+      {
+        "id": "xf0",
+        "label": "Route: every hard RTE 25% rule holds does not equal __route__",
+        "status": "pass",
+        "detail": "Route: every hard RTE 25% rule holds is false."
+      },
+      {
+        "id": "xf1",
+        "label": "Route: a hard RTE 25% rule failed (FAIL) does not equal __route__",
+        "status": "pass",
+        "detail": "Route: a hard RTE 25% rule failed (FAIL) is true."
+      },
+      {
+        "id": "xf2",
+        "label": "Route: a quality/integrity flag needs a person (NEEDS_REVIEW) does not equal __route__",
+        "status": "pass",
+        "detail": "Route: a quality/integrity flag needs a person (NEEDS_REVIEW) is false."
+      },
+      {
+        "id": "xf3",
+        "label": "Route: every rule passed (PASS) does not equal __route__",
+        "status": "pass",
+        "detail": "Route: every rule passed (PASS) is false."
+      }
+    ],
+    "figures": [
+      {
+        "label": "R01 Birth proof present and is a birth record",
+        "value": "true"
+      },
+      {
+        "label": "R02 Income certificate present",
+        "value": "true"
+      },
+      {
+        "label": "R03 Residence proof present",
+        "value": "true"
+      },
+      {
+        "label": "R04 Self-declaration present",
+        "value": "true"
+      },
+      {
+        "label": "R12 Age: child has not completed 8 years on 31/03/2027 (born on or after 01/04/2019)",
+        "value": "true"
+      },
+      {
+        "label": "R13 EWS: annual family income on the income certificate within the state ceiling",
+        "value": "true"
+      },
+      {
+        "label": "R14 EWS: income declared on the application within the state ceiling",
+        "value": "true"
+      },
+      {
+        "label": "R15 Income certificate still valid on the application date",
+        "value": "true"
+      },
+      {
+        "label": "R16 Income certificate issued on or before the application date",
+        "value": "true"
+      },
+      {
+        "label": "R17 Residence within 3 km of the school",
+        "value": "true"
+      },
+      {
+        "label": "R19 DG: category certificate matches the category claimed",
+        "value": "true"
+      },
+      {
+        "label": "R20 DG: category certificate present",
+        "value": "true"
+      },
+      {
+        "label": "Route: every hard RTE 25% rule holds",
+        "value": "false"
+      },
+      {
+        "label": "Route: a hard RTE 25% rule failed (FAIL)",
+        "value": "true"
+      },
+      {
+        "label": "Route: a quality/integrity flag needs a person (NEEDS_REVIEW)",
+        "value": "false"
+      },
+      {
+        "label": "Route: every rule passed (PASS)",
+        "value": "false"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Application form (2 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "d2",
+      "title": "Birth proof and income certificate (2 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "d3",
+      "title": "Residence proof, category certificate and self-declaration (3 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read the application form",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "application_no": "SYNTHRTE2027016",
+        "application_date": "12/02/2027",
+        "state": "Maharashtra",
+        "child_name": "Tanvi Shinde",
+        "dob": "19/09/2019",
+        "father_name": "Ganesh Shinde",
+        "mother_name": "Asha Shinde",
+        "category_claimed": "Disadvantaged Group - OBC (non-creamy)",
+        "annual_income": 102000,
+        "residence_ward": "Ward 62 - Andheri West",
+        "school_ward": "Ward 62 - Andheri West",
+        "distance_km": "1.8 km",
+        "form_signed": true
+      },
+      "text": "{\"application_no\": \"SYNTH-RTE-2027-016\", \"application_date\": \"12/02/2027\", \"state\": \"Maharashtra\", \"child_name\": \"Tanvi Shinde\", \"dob\": \"19/09/2019\", \"father_name\": \"Ganesh Shinde\", \"mother_name\": \"Asha Shinde\", \"category_claimed\": \"Disadvantaged Group - OBC (non-creamy)\", \"annual_income\": 102000, \"residence_ward\": \"Ward 62 - Andheri West\", \"school_ward\": \"Ward 62 - Andheri West\", \"distance_km\": \"1.8 km\", \"form_signed\": true}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Read the birth proof and income certificate",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "birth_kind": "birth cert",
+        "birth_child_name": "Tanvi Shinde",
+        "birth_dob": "19/09/2019",
+        "birth_father_name": "Ganesh Shinde",
+        "birth_legible": true,
+        "income_kind": "INCOME CERTIFICATE",
+        "income_holder_name": "Ganesh Shinde",
+        "income_child_name": "Tanvi Shinde",
+        "income_annual": 102000,
+        "income_issue_date": "20/11/2026",
+        "income_valid_until": "19/11/2027",
+        "income_signed": true,
+        "income_sealed": true,
+        "income_legible": true,
+        "income_stamp_over_text": false,
+        "income_handwritten": false
+      },
+      "text": "{\"birth_kind\": \"birth cert\", \"birth_child_name\": \"Tanvi Shinde\", \"birth_dob\": \"19/09/2019\", \"birth_father_name\": \"Ganesh Shinde\", \"birth_legible\": true, \"income_kind\": \"INCOME CERTIFICATE\", \"income_holder_name\": \"Ganesh Shinde\", \"income_child_name\": \"Tanvi Shinde\", \"income_annual\": 102000, \"income_issue_date\": \"20/11/2026\", \"income_valid_until\": \"19/11/2027\", \"income_signed\": true, \"income_sealed\": true, \"income_legible\": true, \"income_stamp_over_text\": false, \"income_seal_on_signature\": false, \"income_handwritten\": false}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e3",
+      "title": "Read residence, category and self-declaration",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "residence_kind": "Electricity Bill",
+        "residence_holder_name": "Ganesh Shinde",
+        "residence_proof_ward": "Ward 88 – Borivali East",
+        "residence_legible": true,
+        "category_kind": "caste/category cert",
+        "category_value": "Other Backward Class (OBC)",
+        "category_child_name": "Tanvi Shinde",
+        "declaration_kind": "Self-declaration",
+        "declaration_parent_name": "Ganesh Shinde",
+        "declaration_child_name": "Tanvi Shinde",
+        "declaration_child_dob": "19/09/2019",
+        "declaration_signed": true,
+        "pack_pages_complete": true,
+        "alteration_signs": false
+      },
+      "text": "{\"residence_kind\": \"Electricity Bill\", \"residence_holder_name\": \"Ganesh Shinde\", \"residence_proof_ward\": \"Ward 88 – Borivali East\", \"residence_legible\": true, \"category_kind\": \"caste/category cert\", \"category_value\": \"Other Backward Class (OBC)\", \"category_child_name\": \"Tanvi Shinde\", \"declaration_kind\": \"Self-declaration\", \"declaration_parent_name\": \"Ganesh Shinde\", \"declaration_child_name\": \"Tanvi Shinde\", \"declaration_child_dob\": \"19/09/2019\", \"declaration_signed\": true, \"pack_pages_complete\": true, \"alteration_signs\": false}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "RTE 25% eligibility, consistency and integrity checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "r01": true,
+        "r02": true,
+        "r03": true,
+        "r04": true,
+        "r12": true,
+        "r13": true,
+        "r14": true,
+        "r15": true,
+        "r16": true,
+        "r17": true,
+        "r19": true,
+        "r20": true,
+        "all_hard_ok": false,
+        "route_fail": true,
+        "route_review": false,
+        "route_pass": false
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r_pass",
+      "title": "PASS / Auto-Approve: eligible for the RTE 25% lottery",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "r_fail",
+      "title": "FAIL / Reject with Defect Notice",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r_review",
+      "title": "NEEDS_REVIEW / Escalate to Verification Officer",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,730 @@
+{
+  "id": "rte25sv2",
+  "name": "RTE 25% Admission Pack Verifier (Studio v2, two document parts)",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Part 1: application form and birth proof (3 pages)",
+      "type": "document",
+      "expected": "RTE 25% application form (2 pages) followed by the birth proof",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "app_birth",
+      "after": []
+    },
+    {
+      "id": "d2",
+      "title": "Part 2: income, residence, category and self-declaration (4 pages)",
+      "type": "document",
+      "expected": "RTE 25% supporting documents: income certificate, residence proof, category certificate, self-declaration",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "supporting_certs",
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "Read application form and birth proof (part 1)",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "application_no",
+          "kind": "code",
+          "hint": "Application No."
+        },
+        {
+          "key": "application_date",
+          "kind": "date",
+          "hint": "Date of application"
+        },
+        {
+          "key": "state",
+          "kind": "str",
+          "hint": "State, English name"
+        },
+        {
+          "key": "child_name",
+          "kind": "str",
+          "hint": "Form: child name"
+        },
+        {
+          "key": "dob",
+          "kind": "date",
+          "hint": "Form: child DOB"
+        },
+        {
+          "key": "father_name",
+          "kind": "str",
+          "hint": "Form: father/guardian"
+        },
+        {
+          "key": "mother_name",
+          "kind": "str",
+          "hint": "Form: mother name"
+        },
+        {
+          "key": "category_claimed",
+          "kind": "str",
+          "hint": "Ticked: EWS/DG-SC/DG-ST/DG-OBC"
+        },
+        {
+          "key": "annual_income",
+          "kind": "money",
+          "hint": "Form: family income"
+        },
+        {
+          "key": "residence_ward",
+          "kind": "str",
+          "hint": "Form: residence ward"
+        },
+        {
+          "key": "school_ward",
+          "kind": "str",
+          "hint": "Form: school ward"
+        },
+        {
+          "key": "distance_km",
+          "kind": "str",
+          "hint": "Distance to school, km"
+        },
+        {
+          "key": "form_signed",
+          "kind": "bool",
+          "hint": "Parent signed form?"
+        },
+        {
+          "key": "birth_kind",
+          "kind": "str",
+          "hint": "Page 3: birth cert or other?"
+        },
+        {
+          "key": "birth_child_name",
+          "kind": "str",
+          "hint": "Birth proof: child name"
+        },
+        {
+          "key": "birth_dob",
+          "kind": "date",
+          "hint": "Birth proof: child DOB"
+        },
+        {
+          "key": "birth_father_name",
+          "kind": "str",
+          "hint": "Birth proof: father name"
+        },
+        {
+          "key": "birth_legible",
+          "kind": "bool",
+          "hint": "Birth name/DOB sharp?"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "Read income, residence, category, declaration (part 2)",
+      "after": [
+        "d2"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "income_kind",
+          "kind": "str",
+          "hint": "Page 1: what is it?"
+        },
+        {
+          "key": "income_holder_name",
+          "kind": "str",
+          "hint": "Issued to"
+        },
+        {
+          "key": "income_child_name",
+          "kind": "str",
+          "hint": "Child named"
+        },
+        {
+          "key": "income_annual",
+          "kind": "money",
+          "hint": "Annual income"
+        },
+        {
+          "key": "income_issue_date",
+          "kind": "date",
+          "hint": "Date of issue"
+        },
+        {
+          "key": "income_valid_until",
+          "kind": "date",
+          "hint": "Valid up to"
+        },
+        {
+          "key": "income_signed",
+          "kind": "bool",
+          "hint": "Authority signed?"
+        },
+        {
+          "key": "income_sealed",
+          "kind": "bool",
+          "hint": "Seal present?"
+        },
+        {
+          "key": "income_legible",
+          "kind": "bool",
+          "hint": "Amount/dates sharp?"
+        },
+        {
+          "key": "income_stamp_over_text",
+          "kind": "bool",
+          "hint": "Stamp covers text?"
+        },
+        {
+          "key": "income_handwritten",
+          "kind": "bool",
+          "hint": "Handwritten?"
+        },
+        {
+          "key": "residence_kind",
+          "kind": "str",
+          "hint": "Page 2: what is it?"
+        },
+        {
+          "key": "residence_holder_name",
+          "kind": "str",
+          "hint": "Holder name"
+        },
+        {
+          "key": "residence_proof_ward",
+          "kind": "str",
+          "hint": "Ward / locality"
+        },
+        {
+          "key": "residence_legible",
+          "kind": "bool",
+          "hint": "Name/ward readable?"
+        },
+        {
+          "key": "category_kind",
+          "kind": "str",
+          "hint": "Page 3: what is it?"
+        },
+        {
+          "key": "category_value",
+          "kind": "str",
+          "hint": "SC, ST, OBC or N/A"
+        },
+        {
+          "key": "category_child_name",
+          "kind": "str",
+          "hint": "Child name"
+        },
+        {
+          "key": "declaration_kind",
+          "kind": "str",
+          "hint": "Page 4: what is it?"
+        },
+        {
+          "key": "declaration_parent_name",
+          "kind": "str",
+          "hint": "Parent/guardian name"
+        },
+        {
+          "key": "declaration_child_name",
+          "kind": "str",
+          "hint": "Child named"
+        },
+        {
+          "key": "declaration_child_dob",
+          "kind": "date",
+          "hint": "Child DOB"
+        },
+        {
+          "key": "declaration_signed",
+          "kind": "bool",
+          "hint": "Parent signed?"
+        },
+        {
+          "key": "pack_pages_complete",
+          "kind": "bool",
+          "hint": "All 4 pages present?"
+        },
+        {
+          "key": "alteration_signs",
+          "kind": "bool",
+          "hint": "Tampering seen?"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "RTE 25% eligibility, consistency and integrity checks",
+      "after": [
+        "e1",
+        "e2"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "r01",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "has(e1.birth_kind, \"birth\") && has(e1.birth_kind, \"not submitted\", \"missing\") == false",
+          "key": "r01",
+          "label": "R01 Birth proof present and is a birth record"
+        },
+        {
+          "id": "r02",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "has(e2.income_kind, \"income\") && has(e2.income_kind, \"not submitted\", \"missing\") == false",
+          "key": "r02",
+          "label": "R02 Income certificate present"
+        },
+        {
+          "id": "r03",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "has(e2.residence_kind, \"not submitted\", \"missing\") == false && has(e2.residence_kind, \"bill\", \"ration\", \"domicile\", \"residence\", \"rent\", \"electricity\", \"address\")",
+          "key": "r03",
+          "label": "R03 Residence proof present"
+        },
+        {
+          "id": "r04",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "has(e2.declaration_kind, \"declaration\", \"affidavit\") && has(e2.declaration_kind, \"not submitted\", \"missing\") == false",
+          "key": "r04",
+          "label": "R04 Self-declaration present"
+        },
+        {
+          "id": "r06",
+          "field": "e1.child_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "85",
+          "other": "e1.birth_child_name",
+          "severity": "fail",
+          "label": "R06 Child's name: application vs birth proof"
+        },
+        {
+          "id": "r07",
+          "field": "e1.dob",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.birth_dob",
+          "severity": "fail",
+          "label": "R07 Child's date of birth: application vs birth proof"
+        },
+        {
+          "id": "r08",
+          "field": "e2.income_holder_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "85",
+          "other": "e1.father_name",
+          "severity": "fail",
+          "label": "R08 Income certificate issued to the parent named on the application"
+        },
+        {
+          "id": "r10",
+          "field": "e2.declaration_child_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "85",
+          "other": "e1.child_name",
+          "severity": "fail",
+          "label": "R10 Child's name: self-declaration vs application"
+        },
+        {
+          "id": "r11",
+          "field": "e1.birth_dob",
+          "op": "age_at_least",
+          "value": "6",
+          "value2": "31/03/2027",
+          "other": "",
+          "severity": "fail",
+          "label": "R11 Age: child has completed 6 years on 31/03/2027 (born on or before 31/03/2021)"
+        },
+        {
+          "id": "r12",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e1.birth_dob >= \"01/04/2019\"",
+          "key": "r12",
+          "label": "R12 Age: child has not completed 8 years on 31/03/2027 (born on or after 01/04/2019)"
+        },
+        {
+          "id": "r13",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e1.category_claimed, \"EWS\"), e2.income_annual <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)",
+          "key": "r13",
+          "label": "R13 EWS: annual family income on the income certificate within the state ceiling"
+        },
+        {
+          "id": "r14",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e1.category_claimed, \"EWS\"), e1.annual_income <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)",
+          "key": "r14",
+          "label": "R14 EWS: income declared on the application within the state ceiling"
+        },
+        {
+          "id": "r15",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e2.income_valid_until >= e1.application_date",
+          "key": "r15",
+          "label": "R15 Income certificate still valid on the application date"
+        },
+        {
+          "id": "r16",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e2.income_issue_date <= e1.application_date",
+          "key": "r16",
+          "label": "R16 Income certificate issued on or before the application date"
+        },
+        {
+          "id": "r17",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e1.distance_km <= 3",
+          "key": "r17",
+          "label": "R17 Residence within 3 km of the school"
+        },
+        {
+          "id": "r18",
+          "field": "e1.residence_ward",
+          "op": "name_match",
+          "value": "",
+          "value2": "85",
+          "other": "e2.residence_proof_ward",
+          "severity": "fail",
+          "label": "R18 Ward: application vs residence proof"
+        },
+        {
+          "id": "r19",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), (has(e1.category_claimed, \"SC\") && has(e2.category_value, \"SC\", \"Scheduled Caste\")) || (has(e1.category_claimed, \"ST\") && has(e2.category_value, \"ST\", \"Scheduled Tribe\")) || (has(e1.category_claimed, \"OBC\") && has(e2.category_value, \"OBC\", \"Backward\")), true)",
+          "key": "r19",
+          "label": "R19 DG: category certificate matches the category claimed"
+        },
+        {
+          "id": "r20",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), has(e2.category_kind, \"caste\", \"category\") && has(e2.category_kind, \"not applicable\", \"not submitted\") == false, true)",
+          "key": "r20",
+          "label": "R20 DG: category certificate present"
+        },
+        {
+          "id": "r09",
+          "field": "e2.income_child_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "85",
+          "other": "e1.child_name",
+          "severity": "flag",
+          "label": "R09 Child named on income certificate vs application"
+        },
+        {
+          "id": "q03",
+          "field": "e1.birth_legible",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q03 Birth proof readable (name and date of birth sharp)"
+        },
+        {
+          "id": "q04",
+          "field": "e2.income_legible",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q04 Income certificate readable (amount and dates sharp, not cropped)"
+        },
+        {
+          "id": "q05",
+          "field": "e2.income_stamp_over_text",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q05 No stamp overlapping text on the income certificate"
+        },
+        {
+          "id": "q06",
+          "field": "e2.income_signed",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q06 Income certificate signed by the issuing authority"
+        },
+        {
+          "id": "q07",
+          "field": "e2.income_sealed",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q07 Income certificate bears the issuing office seal"
+        },
+        {
+          "id": "q08",
+          "field": "e2.declaration_signed",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q08 Self-declaration signed by the parent/guardian"
+        },
+        {
+          "id": "q09",
+          "field": "e1.dob",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.declaration_child_dob",
+          "severity": "flag",
+          "label": "Q09 Date of birth: self-declaration vs application"
+        },
+        {
+          "id": "q10",
+          "field": "e2.income_annual",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.annual_income",
+          "severity": "flag",
+          "label": "Q10 Income: certificate vs application"
+        },
+        {
+          "id": "q11",
+          "field": "e2.income_handwritten",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q11 Income certificate values printed, not handwritten/altered"
+        },
+        {
+          "id": "q12",
+          "field": "e2.alteration_signs",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q12 No signs of tampering or alteration anywhere in the pack"
+        },
+        {
+          "id": "q13",
+          "field": "e2.pack_pages_complete",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "Q13 All pages of the pack present and complete"
+        },
+        {
+          "id": "xf0",
+          "field": "",
+          "op": "not_equals",
+          "value": "__route__",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "(has(e1.birth_kind, \"birth\") && has(e1.birth_kind, \"not submitted\", \"missing\") == false) && (has(e2.income_kind, \"income\") && has(e2.income_kind, \"not submitted\", \"missing\") == false) && (has(e2.residence_kind, \"not submitted\", \"missing\") == false && has(e2.residence_kind, \"bill\", \"ration\", \"domicile\", \"residence\", \"rent\", \"electricity\", \"address\")) && (has(e2.declaration_kind, \"declaration\", \"affidavit\") && has(e2.declaration_kind, \"not submitted\", \"missing\") == false) && (e1.birth_dob <= \"31/03/2021\") && (e1.birth_dob >= \"01/04/2019\") && (if(has(e1.category_claimed, \"EWS\"), e2.income_annual <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)) && (if(has(e1.category_claimed, \"EWS\"), e1.annual_income <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)) && (e2.income_valid_until >= e1.application_date) && (e2.income_issue_date <= e1.application_date) && (e1.distance_km <= 3) && (if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), (has(e1.category_claimed, \"SC\") && has(e2.category_value, \"SC\", \"Scheduled Caste\")) || (has(e1.category_claimed, \"ST\") && has(e2.category_value, \"ST\", \"Scheduled Tribe\")) || (has(e1.category_claimed, \"OBC\") && has(e2.category_value, \"OBC\", \"Backward\")), true)) && (if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), has(e2.category_kind, \"caste\", \"category\") && has(e2.category_kind, \"not applicable\", \"not submitted\") == false, true)) && (e1.child_name == e1.birth_child_name) && (e1.dob == e1.birth_dob) && (e2.income_holder_name == e1.father_name) && (e2.declaration_child_name == e1.child_name) && (e1.residence_ward == e2.residence_proof_ward)",
+          "key": "all_hard_ok",
+          "label": "Route: every hard RTE 25% rule holds"
+        },
+        {
+          "id": "xf1",
+          "field": "",
+          "op": "not_equals",
+          "value": "__route__",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "((has(e1.birth_kind, \"birth\") && has(e1.birth_kind, \"not submitted\", \"missing\") == false) && (has(e2.income_kind, \"income\") && has(e2.income_kind, \"not submitted\", \"missing\") == false) && (has(e2.residence_kind, \"not submitted\", \"missing\") == false && has(e2.residence_kind, \"bill\", \"ration\", \"domicile\", \"residence\", \"rent\", \"electricity\", \"address\")) && (has(e2.declaration_kind, \"declaration\", \"affidavit\") && has(e2.declaration_kind, \"not submitted\", \"missing\") == false) && (e1.birth_dob <= \"31/03/2021\") && (e1.birth_dob >= \"01/04/2019\") && (if(has(e1.category_claimed, \"EWS\"), e2.income_annual <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)) && (if(has(e1.category_claimed, \"EWS\"), e1.annual_income <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)) && (e2.income_valid_until >= e1.application_date) && (e2.income_issue_date <= e1.application_date) && (e1.distance_km <= 3) && (if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), (has(e1.category_claimed, \"SC\") && has(e2.category_value, \"SC\", \"Scheduled Caste\")) || (has(e1.category_claimed, \"ST\") && has(e2.category_value, \"ST\", \"Scheduled Tribe\")) || (has(e1.category_claimed, \"OBC\") && has(e2.category_value, \"OBC\", \"Backward\")), true)) && (if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), has(e2.category_kind, \"caste\", \"category\") && has(e2.category_kind, \"not applicable\", \"not submitted\") == false, true)) && (e1.child_name == e1.birth_child_name) && (e1.dob == e1.birth_dob) && (e2.income_holder_name == e1.father_name) && (e2.declaration_child_name == e1.child_name) && (e1.residence_ward == e2.residence_proof_ward)) == false",
+          "key": "route_fail",
+          "label": "Route: a hard RTE 25% rule failed (FAIL)"
+        },
+        {
+          "id": "xf2",
+          "field": "",
+          "op": "not_equals",
+          "value": "__route__",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "e1.birth_legible == false || e2.income_legible == false || e2.income_stamp_over_text == true || e2.income_signed == false || e2.income_sealed == false || e2.declaration_signed == false || e1.dob != e2.declaration_child_dob || e2.income_annual != e1.annual_income || e2.income_handwritten == true || e2.alteration_signs == true || e2.pack_pages_complete == false || e2.income_child_name != e1.child_name",
+          "key": "route_review",
+          "label": "Route: a quality/integrity flag needs a person (NEEDS_REVIEW)"
+        },
+        {
+          "id": "xf3",
+          "field": "",
+          "op": "not_equals",
+          "value": "__route__",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "((has(e1.birth_kind, \"birth\") && has(e1.birth_kind, \"not submitted\", \"missing\") == false) && (has(e2.income_kind, \"income\") && has(e2.income_kind, \"not submitted\", \"missing\") == false) && (has(e2.residence_kind, \"not submitted\", \"missing\") == false && has(e2.residence_kind, \"bill\", \"ration\", \"domicile\", \"residence\", \"rent\", \"electricity\", \"address\")) && (has(e2.declaration_kind, \"declaration\", \"affidavit\") && has(e2.declaration_kind, \"not submitted\", \"missing\") == false) && (e1.birth_dob <= \"31/03/2021\") && (e1.birth_dob >= \"01/04/2019\") && (if(has(e1.category_claimed, \"EWS\"), e2.income_annual <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)) && (if(has(e1.category_claimed, \"EWS\"), e1.annual_income <= if(has(e1.state, \"Rajasthan\"), 250000, if(has(e1.state, \"Gujarat\"), 150000, 100000)), true)) && (e2.income_valid_until >= e1.application_date) && (e2.income_issue_date <= e1.application_date) && (e1.distance_km <= 3) && (if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), (has(e1.category_claimed, \"SC\") && has(e2.category_value, \"SC\", \"Scheduled Caste\")) || (has(e1.category_claimed, \"ST\") && has(e2.category_value, \"ST\", \"Scheduled Tribe\")) || (has(e1.category_claimed, \"OBC\") && has(e2.category_value, \"OBC\", \"Backward\")), true)) && (if(has(e1.category_claimed, \"DG\", \"SC\", \"ST\", \"OBC\", \"disadvantaged\"), has(e2.category_kind, \"caste\", \"category\") && has(e2.category_kind, \"not applicable\", \"not submitted\") == false, true)) && (e1.child_name == e1.birth_child_name) && (e1.dob == e1.birth_dob) && (e2.income_holder_name == e1.father_name) && (e2.declaration_child_name == e1.child_name) && (e1.residence_ward == e2.residence_proof_ward)) == true && (e1.birth_legible == false || e2.income_legible == false || e2.income_stamp_over_text == true || e2.income_signed == false || e2.income_sealed == false || e2.declaration_signed == false || e1.dob != e2.declaration_child_dob || e2.income_annual != e1.annual_income || e2.income_handwritten == true || e2.alteration_signs == true || e2.pack_pages_complete == false || e2.income_child_name != e1.child_name) == false",
+          "key": "route_pass",
+          "label": "Route: every rule passed (PASS)"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r_pass",
+      "title": "PASS / Auto-Approve: eligible for the RTE 25% lottery",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "PASS. Every hard RTE 25% rule passed and no quality or integrity flag was raised. Check block c1 shows 'Passes every check'. Add the applicant to the lottery list; no defect notice is needed.",
+      "editable": true,
+      "when": {
+        "block": "c1",
+        "field": "route_pass",
+        "op": "equals",
+        "value": "true"
+      }
+    },
+    {
+      "id": "r_fail",
+      "title": "FAIL / Reject with Defect Notice",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "FAIL. At least one hard RTE 25% rule failed (check block c1 shows 'Does not pass' and lists the failed rules R01-R20). Issue a defect notice to the parent naming each failed rule: missing or wrong document, age outside the window, income above the ceiling, expired income certificate, name/DOB/parent/ward mismatch, distance over 3 km, or category mismatch.",
+      "editable": true,
+      "when": {
+        "block": "c1",
+        "field": "route_fail",
+        "op": "equals",
+        "value": "true"
+      }
+    },
+    {
+      "id": "r_review",
+      "title": "NEEDS_REVIEW / Escalate to Verification Officer",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "NEEDS_REVIEW. No hard rule failed, but something could not be verified automatically: poor or cropped scan, stamp over text, handwritten or altered values, missing signature/seal, incomplete pages, or a field that was not read (check block c1 shows 'Marked for human review'). A verification officer inspects the originals before any decision. Never auto-approve a file whose key fields could not be read.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route_fail",
+            "op": "not_equals",
+            "value": "true"
+          },
+          {
+            "block": "c1",
+            "field": "route_pass",
+            "op": "not_equals",
+            "value": "true"
+          }
+        ]
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Confirm income / caste certificates on the state e-district portal",
+    "Confirm birth registration on the civil registration system (CRS)",
+    "Measure residence-to-school distance on the ward map",
+    "Final admission after lottery and physical verification of originals"
+  ]
+}

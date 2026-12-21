@@ -1,0 +1,108 @@
+{
+  "id": "rtenaive2w",
+  "name": "Baseline (naive, 2-way split) - RTE 25% verdict asked directly from Patram 1.5",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Pack part 1: pages 1-4 (application form, birth proof, income certificate)",
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "pack_pages_1_4",
+      "after": []
+    },
+    {
+      "id": "d2",
+      "title": "Pack part 2: pages 5-7 (residence proof, category certificate, self-declaration)",
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "pack_pages_5_7",
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "Decide RTE 25% eligibility from pages 1-4",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "verdict",
+          "kind": "str",
+          "hint": "RTE 25% eligibility from pages 1-4 (form, birth proof, income cert): PASS, FAIL or NEEDS_REVIEW"
+        },
+        {
+          "key": "reason",
+          "kind": "str",
+          "hint": "Main reason for the verdict, one short sentence"
+        },
+        {
+          "key": "child_name",
+          "kind": "str",
+          "hint": "Child name on the application form"
+        },
+        {
+          "key": "annual_income_inr",
+          "kind": "money",
+          "hint": "Annual family income in rupees"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "Decide RTE 25% eligibility from pages 5-7",
+      "after": [
+        "d2",
+        "e1"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "verdict",
+          "kind": "str",
+          "hint": "RTE 25% eligibility from pages 5-7 (residence, category cert, declaration): PASS, FAIL or NEEDS_REVIEW"
+        },
+        {
+          "key": "reason",
+          "kind": "str",
+          "hint": "Main reason for the verdict, one short sentence"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Review the RTE 25% verdicts",
+      "after": [
+        "e1",
+        "e2"
+      ],
+      "type": "review",
+      "instruction": "Patram 1.5 gave a verdict (PASS, FAIL or NEEDS_REVIEW) and a reason for pages 1-4 and for pages 5-7. Combine them: FAIL if either part says FAIL, otherwise NEEDS_REVIEW if either part says NEEDS_REVIEW, otherwise PASS. Then approve or correct the result.",
+      "editable": true,
+      "when": null
+    }
+  ],
+  "version": 2
+}

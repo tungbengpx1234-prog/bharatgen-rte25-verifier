@@ -1,0 +1,103 @@
+{
+  "id": "naivev2",
+  "name": "Baseline (naive) - RTE 25% presence and income check",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Application pack (all documents in one PDF)",
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Application pack",
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Extract a few fields in one step",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "documents_found",
+          "kind": "str",
+          "hint": "Kinds of documents in this file"
+        },
+        {
+          "key": "birth_kind",
+          "kind": "str",
+          "hint": "Page 3: what it is, e.g. birth certificate"
+        },
+        {
+          "key": "income_kind",
+          "kind": "str",
+          "hint": "Page 4: what it is, e.g. income certificate"
+        },
+        {
+          "key": "annual_income",
+          "kind": "money",
+          "hint": "Annual family income, number"
+        },
+        {
+          "key": "child_name",
+          "kind": "str",
+          "hint": "Name of the child"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Basic presence and income check",
+      "after": [
+        "e1"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "n01",
+          "field": "e1.birth_kind",
+          "op": "contains",
+          "value": "birth",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "Birth proof present"
+        },
+        {
+          "id": "n02",
+          "field": "e1.income_kind",
+          "op": "contains",
+          "value": "income",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "Income certificate present"
+        },
+        {
+          "id": "n03",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e1.annual_income <= 100000",
+          "key": "n03",
+          "label": "Annual family income at most Rs 1,00,000"
+        }
+      ],
+      "when": null
+    }
+  ],
+  "version": 2
+}

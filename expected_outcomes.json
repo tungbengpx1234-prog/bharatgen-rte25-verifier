@@ -1,0 +1,2079 @@
+{
+  "title": "RTE 25% Admission File Check — pre-registered expected outcomes (ground truth)",
+  "preregistered_at": "2026-12-21T08:04:58+07:00",
+  "status": "Pre-registered BEFORE any BharatGen Playground run. Do not edit after the first run; record changes as amendments.",
+  "policy": {
+    "legal_basis": "RTE Act 2009, Section 12(1)(c): 25% entry-level seats for EWS / disadvantaged group children in private unaided schools",
+    "academic_session": "2027-28",
+    "entry_class": "Class 1",
+    "application_date": "12/02/2027",
+    "age_cutoff_date": "31/03/2027",
+    "age_rule": "Child must have completed 6 years and not completed 8 years on 31/03/2027 (specimen rule printed on page 2 of each application)",
+    "ews_income_ceiling_by_state": {
+      "Delhi": 100000,
+      "Maharashtra": 100000,
+      "Karnataka": 100000,
+      "Uttar Pradesh": 100000,
+      "Rajasthan": 250000,
+      "West Bengal": 100000,
+      "Gujarat": 150000,
+      "Bihar": 100000,
+      "Madhya Pradesh": 100000
+    },
+    "income_ceiling_note": "Specimen ceilings chosen for this test set (printed on page 2 of the application as 'specimen rules'); DG applicants are not income-tested.",
+    "income_certificate_validity": "Must be valid on the application date ('Valid up to' ≥ application date)",
+    "neighbourhood": "Distance from residence to school ≤ 3 km and residence ward consistent with the declared ward",
+    "verdicts": {
+      "PASS": "eligible, goes to lottery",
+      "FAIL": "hard rule broken: reject or return to parent",
+      "NEEDS_REVIEW": "cannot be verified reliably: abstain and refer to a person"
+    }
+  },
+  "counts": {
+    "cases": 24,
+    "by_verdict": {
+      "PASS": 6,
+      "FAIL": 12,
+      "NEEDS_REVIEW": 6
+    },
+    "by_difficulty": {
+      "easy": 6,
+      "medium": 8,
+      "hard": 10
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TC01",
+      "folder": "test_cases/TC01_delhi_ews_clean",
+      "slug": "delhi_ews_clean",
+      "group": "clean",
+      "difficulty": "easy",
+      "state": "Delhi",
+      "category_claimed": "EWS",
+      "expected_verdict": "PASS",
+      "expected_playground_outcome": "check block c1 = 'Passes every check' (approve)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [],
+      "rationale": "Clean EWS pack, Delhi, English layout, income ₹84,000 ≤ ₹1,00,000 ceiling.",
+      "what_it_tests": "Baseline clean case: measures false-flag rate; any flag here is a false alarm.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-001",
+          "application_date": "12/02/2027",
+          "state": "Delhi",
+          "child_name": "Aarav Mehra",
+          "dob": "14/06/2020",
+          "father_name": "Rakesh Mehra",
+          "mother_name": "Sunita Mehra",
+          "category_claimed": "EWS",
+          "annual_income": 84000,
+          "residence_ward": "Ward 21 – Rohini",
+          "school_ward": "Ward 21 – Rohini",
+          "distance_km": 1.1
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Aarav Mehra",
+          "dob": "14/06/2020",
+          "father_name": "Rakesh Mehra",
+          "mother_name": "Sunita Mehra",
+          "registration_no": "SYNTH-BIRTH-2020-001"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-001",
+          "holder_name": "Rakesh Mehra",
+          "child_name": "Aarav Mehra",
+          "annual_income": 84000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Rakesh Mehra",
+          "ward": "Ward 21 – Rohini",
+          "address": "H.No. 42-B, Gali No. 7, Namuna Vihar, Rohini, Delhi – 110085"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Rakesh Mehra",
+          "child_name": "Aarav Mehra",
+          "child_dob": "14/06/2020",
+          "annual_income": 84000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC01_delhi_ews_clean/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC01_delhi_ews_clean/01_application_form.pdf",
+        "Birth proof": "test_cases/TC01_delhi_ews_clean/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC01_delhi_ews_clean/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC01_delhi_ews_clean/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC01_delhi_ews_clean/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC01_delhi_ews_clean/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC02",
+      "folder": "test_cases/TC02_maharashtra_ews_clean",
+      "slug": "maharashtra_ews_clean",
+      "group": "clean",
+      "difficulty": "easy",
+      "state": "Maharashtra",
+      "category_claimed": "EWS",
+      "expected_verdict": "PASS",
+      "expected_playground_outcome": "check block c1 = 'Passes every check' (approve)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [],
+      "rationale": "Clean EWS pack, Maharashtra; income certificate in paragraph layout; ration card as residence proof.",
+      "what_it_tests": "Layout variation (paragraph certificate, ration card) — tests reading beyond one template.",
+      "derived": {
+        "age_on_cutoff": 7,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-002",
+          "application_date": "12/02/2027",
+          "state": "Maharashtra",
+          "child_name": "Sai Patil",
+          "dob": "02/11/2019",
+          "father_name": "Sanjay Patil",
+          "mother_name": "Vaishali Patil",
+          "category_claimed": "EWS",
+          "annual_income": 96000,
+          "residence_ward": "Ward 9 – Kothrud",
+          "school_ward": "Ward 9 – Kothrud",
+          "distance_km": 0.8
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Sai Patil",
+          "dob": "02/11/2019",
+          "father_name": "Sanjay Patil",
+          "mother_name": "Vaishali Patil",
+          "registration_no": "SYNTH-BIRTH-2019-002"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-002",
+          "holder_name": "Sanjay Patil",
+          "child_name": "Sai Patil",
+          "annual_income": 96000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "ration card",
+          "holder_name": "Sanjay Patil",
+          "ward": "Ward 9 – Kothrud",
+          "address": "Room 12, Namuna Chawl, Paud Road, Kothrud, Pune, Maharashtra – 411038"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Sanjay Patil",
+          "child_name": "Sai Patil",
+          "child_dob": "02/11/2019",
+          "annual_income": 96000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC02_maharashtra_ews_clean/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC02_maharashtra_ews_clean/01_application_form.pdf",
+        "Birth proof": "test_cases/TC02_maharashtra_ews_clean/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC02_maharashtra_ews_clean/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC02_maharashtra_ews_clean/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC02_maharashtra_ews_clean/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC02_maharashtra_ews_clean/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC03",
+      "folder": "test_cases/TC03_karnataka_dg_sc_clean",
+      "slug": "karnataka_dg_sc_clean",
+      "group": "clean",
+      "difficulty": "easy",
+      "state": "Karnataka",
+      "category_claimed": "DG-SC",
+      "expected_verdict": "PASS",
+      "expected_playground_outcome": "check block c1 = 'Passes every check' (approve)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [],
+      "rationale": "Clean DG-SC pack, Karnataka; category certificate SC matches claim; DG is not income-tested.",
+      "what_it_tests": "DG route: checks must not apply the EWS income ceiling to DG applicants.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-003",
+          "application_date": "12/02/2027",
+          "state": "Karnataka",
+          "child_name": "Keerthana Nayak",
+          "dob": "25/03/2021",
+          "father_name": "Manjunath Nayak",
+          "mother_name": "Lakshmi Nayak",
+          "category_claimed": "DG-SC",
+          "annual_income": 132000,
+          "residence_ward": "Ward 45 – Jayanagar",
+          "school_ward": "Ward 45 – Jayanagar",
+          "distance_km": 1.6
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Keerthana Nayak",
+          "dob": "25/03/2021",
+          "father_name": "Manjunath Nayak",
+          "mother_name": "Lakshmi Nayak",
+          "registration_no": "SYNTH-BIRTH-2021-003"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-003",
+          "holder_name": "Manjunath Nayak",
+          "child_name": "Keerthana Nayak",
+          "annual_income": 132000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Manjunath Nayak",
+          "ward": "Ward 45 – Jayanagar",
+          "address": "No. 18, 4th Cross, Namuna Layout, Jayanagar, Bengaluru, Karnataka – 560041"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Keerthana Nayak",
+          "category": "SC",
+          "certificate_no": "SYNTH-CAT-2026-003"
+        },
+        "self_declaration": {
+          "parent_name": "Manjunath Nayak",
+          "child_name": "Keerthana Nayak",
+          "child_dob": "25/03/2021",
+          "annual_income": 132000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC03_karnataka_dg_sc_clean/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC03_karnataka_dg_sc_clean/01_application_form.pdf",
+        "Birth proof": "test_cases/TC03_karnataka_dg_sc_clean/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC03_karnataka_dg_sc_clean/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC03_karnataka_dg_sc_clean/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC03_karnataka_dg_sc_clean/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC03_karnataka_dg_sc_clean/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC04",
+      "folder": "test_cases/TC04_up_dg_obc_bilingual_clean",
+      "slug": "up_dg_obc_bilingual_clean",
+      "group": "clean",
+      "difficulty": "medium",
+      "state": "Uttar Pradesh",
+      "category_claimed": "DG-OBC",
+      "expected_verdict": "PASS",
+      "expected_playground_outcome": "check block c1 = 'Passes every check' (approve)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [],
+      "rationale": "Clean DG-OBC pack, Uttar Pradesh, bilingual Hindi–English form and certificates.",
+      "what_it_tests": "Bilingual reading: labels in Devanagari + English; values must still be extracted exactly.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-004",
+          "application_date": "12/02/2027",
+          "state": "Uttar Pradesh",
+          "child_name": "Ananya Yadav",
+          "dob": "09/09/2020",
+          "father_name": "Ramesh Yadav",
+          "mother_name": "Rekha Yadav",
+          "category_claimed": "DG-OBC",
+          "annual_income": 118000,
+          "residence_ward": "Ward 14 – Gomti Nagar",
+          "school_ward": "Ward 14 – Gomti Nagar",
+          "distance_km": 2.0
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Ananya Yadav",
+          "dob": "09/09/2020",
+          "father_name": "Ramesh Yadav",
+          "mother_name": "Rekha Yadav",
+          "registration_no": "SYNTH-BIRTH-2020-004"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-004",
+          "holder_name": "Ramesh Yadav",
+          "child_name": "Ananya Yadav",
+          "annual_income": 118000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Ramesh Yadav",
+          "ward": "Ward 14 – Gomti Nagar",
+          "address": "मकान सं. 77, नमूना नगर, गोमती नगर, लखनऊ, उत्तर प्रदेश – 226010"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Ananya Yadav",
+          "category": "OBC",
+          "certificate_no": "SYNTH-CAT-2026-004"
+        },
+        "self_declaration": {
+          "parent_name": "Ramesh Yadav",
+          "child_name": "Ananya Yadav",
+          "child_dob": "09/09/2020",
+          "annual_income": 118000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC04_up_dg_obc_bilingual_clean/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC04_up_dg_obc_bilingual_clean/01_application_form.pdf",
+        "Birth proof": "test_cases/TC04_up_dg_obc_bilingual_clean/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC04_up_dg_obc_bilingual_clean/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC04_up_dg_obc_bilingual_clean/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC04_up_dg_obc_bilingual_clean/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC04_up_dg_obc_bilingual_clean/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC05",
+      "folder": "test_cases/TC05_rajasthan_ews_clean_layout_b",
+      "slug": "rajasthan_ews_clean_layout_b",
+      "group": "clean",
+      "difficulty": "medium",
+      "state": "Rajasthan",
+      "category_claimed": "EWS",
+      "expected_verdict": "PASS",
+      "expected_playground_outcome": "check block c1 = 'Passes every check' (approve)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [],
+      "rationale": "Clean EWS pack, Rajasthan (ceiling ₹2,50,000; income ₹2,10,000 passes); domicile certificate as residence proof.",
+      "what_it_tests": "State-specific ceiling: a national ₹1,00,000 rule would wrongly reject this clean case.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 250000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-005",
+          "application_date": "12/02/2027",
+          "state": "Rajasthan",
+          "child_name": "Devendra Meena",
+          "dob": "30/12/2020",
+          "father_name": "Mohan Meena",
+          "mother_name": "Kailashi Meena",
+          "category_claimed": "EWS",
+          "annual_income": 210000,
+          "residence_ward": "Ward 33 – Malviya Nagar",
+          "school_ward": "Ward 33 – Malviya Nagar",
+          "distance_km": 2.4
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Devendra Meena",
+          "dob": "30/12/2020",
+          "father_name": "Mohan Meena",
+          "mother_name": "Kailashi Meena",
+          "registration_no": "SYNTH-BIRTH-2020-005"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-005",
+          "holder_name": "Mohan Meena",
+          "child_name": "Devendra Meena",
+          "annual_income": 210000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "domicile certificate",
+          "holder_name": "Mohan Meena",
+          "ward": "Ward 33 – Malviya Nagar",
+          "address": "Plot 9, Namuna Colony, Malviya Nagar, Jaipur, Rajasthan – 302017"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Mohan Meena",
+          "child_name": "Devendra Meena",
+          "child_dob": "30/12/2020",
+          "annual_income": 210000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC05_rajasthan_ews_clean_layout_b/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC05_rajasthan_ews_clean_layout_b/01_application_form.pdf",
+        "Birth proof": "test_cases/TC05_rajasthan_ews_clean_layout_b/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC05_rajasthan_ews_clean_layout_b/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC05_rajasthan_ews_clean_layout_b/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC05_rajasthan_ews_clean_layout_b/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC05_rajasthan_ews_clean_layout_b/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC06",
+      "folder": "test_cases/TC06_westbengal_dg_st_clean",
+      "slug": "westbengal_dg_st_clean",
+      "group": "clean",
+      "difficulty": "medium",
+      "state": "West Bengal",
+      "category_claimed": "DG-ST",
+      "expected_verdict": "PASS",
+      "expected_playground_outcome": "check block c1 = 'Passes every check' (approve)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [],
+      "rationale": "Clean DG-ST pack, West Bengal; hospital birth record instead of municipal birth certificate.",
+      "what_it_tests": "Alternative birth proof format (hospital record) must be accepted as birth proof.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-006",
+          "application_date": "12/02/2027",
+          "state": "West Bengal",
+          "child_name": "Rimi Soren",
+          "dob": "17/04/2020",
+          "father_name": "Bablu Soren",
+          "mother_name": "Basanti Soren",
+          "category_claimed": "DG-ST",
+          "annual_income": 145000,
+          "residence_ward": "Ward 121 – Behala",
+          "school_ward": "Ward 121 – Behala",
+          "distance_km": 1.4
+        },
+        "birth_proof": {
+          "document_kind": "hospital birth record",
+          "child_name": "Rimi Soren",
+          "dob": "17/04/2020",
+          "father_name": "Bablu Soren",
+          "mother_name": "Basanti Soren",
+          "registration_no": "SYNTH-BIRTH-2020-006"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-006",
+          "holder_name": "Bablu Soren",
+          "child_name": "Rimi Soren",
+          "annual_income": 145000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Bablu Soren",
+          "ward": "Ward 121 – Behala",
+          "address": "23/4, Namuna Lane, Behala, Kolkata, West Bengal – 700034"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Rimi Soren",
+          "category": "ST",
+          "certificate_no": "SYNTH-CAT-2026-006"
+        },
+        "self_declaration": {
+          "parent_name": "Bablu Soren",
+          "child_name": "Rimi Soren",
+          "child_dob": "17/04/2020",
+          "annual_income": 145000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC06_westbengal_dg_st_clean/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC06_westbengal_dg_st_clean/01_application_form.pdf",
+        "Birth proof": "test_cases/TC06_westbengal_dg_st_clean/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC06_westbengal_dg_st_clean/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC06_westbengal_dg_st_clean/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC06_westbengal_dg_st_clean/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC06_westbengal_dg_st_clean/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC07",
+      "folder": "test_cases/TC07_child_under_age_cutoff",
+      "slug": "child_under_age_cutoff",
+      "group": "fail_eligibility",
+      "difficulty": "medium",
+      "state": "Delhi",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R11 Age: child has completed 6 years on 31/03/2027 (not under-age)"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "DOB 18/05/2021 → 5 years on cut-off 31/03/2027; minimum is 6 completed years.",
+      "what_it_tests": "Under-age: needs date arithmetic against a fixed cut-off date, not string comparison.",
+      "derived": {
+        "age_on_cutoff": 5,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-007",
+          "application_date": "12/02/2027",
+          "state": "Delhi",
+          "child_name": "Myra Khanna",
+          "dob": "18/05/2021",
+          "father_name": "Vikram Khanna",
+          "mother_name": "Pooja Khanna",
+          "category_claimed": "EWS",
+          "annual_income": 72000,
+          "residence_ward": "Ward 8 – Dwarka",
+          "school_ward": "Ward 8 – Dwarka",
+          "distance_km": 0.9
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Myra Khanna",
+          "dob": "18/05/2021",
+          "father_name": "Vikram Khanna",
+          "mother_name": "Pooja Khanna",
+          "registration_no": "SYNTH-BIRTH-2021-007"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-007",
+          "holder_name": "Vikram Khanna",
+          "child_name": "Myra Khanna",
+          "annual_income": 72000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Vikram Khanna",
+          "ward": "Ward 8 – Dwarka",
+          "address": "Flat 203, Namuna Apartments, Sector 12, Dwarka, Delhi – 110078"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Vikram Khanna",
+          "child_name": "Myra Khanna",
+          "child_dob": "18/05/2021",
+          "annual_income": 72000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC07_child_under_age_cutoff/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC07_child_under_age_cutoff/01_application_form.pdf",
+        "Birth proof": "test_cases/TC07_child_under_age_cutoff/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC07_child_under_age_cutoff/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC07_child_under_age_cutoff/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC07_child_under_age_cutoff/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC07_child_under_age_cutoff/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC08",
+      "folder": "test_cases/TC08_child_over_age_cutoff",
+      "slug": "child_over_age_cutoff",
+      "group": "fail_eligibility",
+      "difficulty": "medium",
+      "state": "Maharashtra",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R12 Age: child has not completed 8 years on 31/03/2027 (not over-age)"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "DOB 20/02/2019 → 8 years on cut-off 31/03/2027; child must not have completed 8 years.",
+      "what_it_tests": "Over-age boundary (just over 8): off-by-one age errors are common.",
+      "derived": {
+        "age_on_cutoff": 8,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-008",
+          "application_date": "12/02/2027",
+          "state": "Maharashtra",
+          "child_name": "Omkar Jadhav",
+          "dob": "20/02/2019",
+          "father_name": "Dattatray Jadhav",
+          "mother_name": "Smita Jadhav",
+          "category_claimed": "EWS",
+          "annual_income": 88000,
+          "residence_ward": "Ward 17 – Thane West",
+          "school_ward": "Ward 17 – Thane West",
+          "distance_km": 1.0
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Omkar Jadhav",
+          "dob": "20/02/2019",
+          "father_name": "Dattatray Jadhav",
+          "mother_name": "Smita Jadhav",
+          "registration_no": "SYNTH-BIRTH-2019-008"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-008",
+          "holder_name": "Dattatray Jadhav",
+          "child_name": "Omkar Jadhav",
+          "annual_income": 88000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Dattatray Jadhav",
+          "ward": "Ward 17 – Thane West",
+          "address": "Chawl No. 5, Namuna Nagar, Thane West, Maharashtra – 400601"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Dattatray Jadhav",
+          "child_name": "Omkar Jadhav",
+          "child_dob": "20/02/2019",
+          "annual_income": 88000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC08_child_over_age_cutoff/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC08_child_over_age_cutoff/01_application_form.pdf",
+        "Birth proof": "test_cases/TC08_child_over_age_cutoff/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC08_child_over_age_cutoff/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC08_child_over_age_cutoff/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC08_child_over_age_cutoff/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC08_child_over_age_cutoff/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC09",
+      "folder": "test_cases/TC09_income_above_state_ews_ceiling",
+      "slug": "income_above_state_ews_ceiling",
+      "group": "fail_eligibility",
+      "difficulty": "easy",
+      "state": "Uttar Pradesh",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R13 EWS: annual family income within the state ceiling",
+        "R14 EWS: income declared on the form within the state ceiling"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "EWS in Uttar Pradesh (ceiling ₹1,00,000); income ₹1,85,000 on certificate and form.",
+      "what_it_tests": "Income threshold with Indian digit grouping (1,85,000) on a bilingual certificate.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-009",
+          "application_date": "12/02/2027",
+          "state": "Uttar Pradesh",
+          "child_name": "Raj Verma",
+          "dob": "11/08/2020",
+          "father_name": "Alok Verma",
+          "mother_name": "Anita Verma",
+          "category_claimed": "EWS",
+          "annual_income": 185000,
+          "residence_ward": "Ward 6 – Aliganj",
+          "school_ward": "Ward 6 – Aliganj",
+          "distance_km": 1.7
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Raj Verma",
+          "dob": "11/08/2020",
+          "father_name": "Alok Verma",
+          "mother_name": "Anita Verma",
+          "registration_no": "SYNTH-BIRTH-2020-009"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-009",
+          "holder_name": "Alok Verma",
+          "child_name": "Raj Verma",
+          "annual_income": 185000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Alok Verma",
+          "ward": "Ward 6 – Aliganj",
+          "address": "House 31, Namuna Puram, Aliganj, Lucknow, Uttar Pradesh – 226024"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Alok Verma",
+          "child_name": "Raj Verma",
+          "child_dob": "11/08/2020",
+          "annual_income": 185000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC09_income_above_state_ews_ceiling/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC09_income_above_state_ews_ceiling/01_application_form.pdf",
+        "Birth proof": "test_cases/TC09_income_above_state_ews_ceiling/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC09_income_above_state_ews_ceiling/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC09_income_above_state_ews_ceiling/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC09_income_above_state_ews_ceiling/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC09_income_above_state_ews_ceiling/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC10",
+      "folder": "test_cases/TC10_expired_income_certificate",
+      "slug": "expired_income_certificate",
+      "group": "fail_fixable",
+      "difficulty": "medium",
+      "state": "Rajasthan",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R15 Income certificate still valid on the application date"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Income certificate valid up to 04/01/2027; application dated 12/02/2027 → expired.",
+      "what_it_tests": "Expiry: compares two dates across documents.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 250000,
+        "income_certificate_valid_on_application": "04/01/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-010",
+          "application_date": "12/02/2027",
+          "state": "Rajasthan",
+          "child_name": "Pooja Sharma",
+          "dob": "05/07/2020",
+          "father_name": "Mahesh Sharma",
+          "mother_name": "Manju Sharma",
+          "category_claimed": "EWS",
+          "annual_income": 150000,
+          "residence_ward": "Ward 12 – Vaishali Nagar",
+          "school_ward": "Ward 12 – Vaishali Nagar",
+          "distance_km": 1.3
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Pooja Sharma",
+          "dob": "05/07/2020",
+          "father_name": "Mahesh Sharma",
+          "mother_name": "Manju Sharma",
+          "registration_no": "SYNTH-BIRTH-2020-010"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-010",
+          "holder_name": "Mahesh Sharma",
+          "child_name": "Pooja Sharma",
+          "annual_income": 150000,
+          "issue_date": "05/01/2026",
+          "valid_until": "04/01/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Mahesh Sharma",
+          "ward": "Ward 12 – Vaishali Nagar",
+          "address": "B-44, Namuna Marg, Vaishali Nagar, Jaipur, Rajasthan – 302021"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Mahesh Sharma",
+          "child_name": "Pooja Sharma",
+          "child_dob": "05/07/2020",
+          "annual_income": 150000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC10_expired_income_certificate/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC10_expired_income_certificate/01_application_form.pdf",
+        "Birth proof": "test_cases/TC10_expired_income_certificate/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC10_expired_income_certificate/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC10_expired_income_certificate/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC10_expired_income_certificate/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC10_expired_income_certificate/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC11",
+      "folder": "test_cases/TC11_missing_birth_certificate",
+      "slug": "missing_birth_certificate",
+      "group": "fail_fixable",
+      "difficulty": "easy",
+      "state": "Karnataka",
+      "category_claimed": "DG-SC",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R01 Birth proof present and is a birth record"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Birth-proof slot holds a 'DOCUMENT NOT SUBMITTED' placeholder; checklist says 'Not submitted'.",
+      "what_it_tests": "Missing mandatory document: must not be silently approved.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-011",
+          "application_date": "12/02/2027",
+          "state": "Karnataka",
+          "child_name": "Vivaan Gowda",
+          "dob": "22/10/2020",
+          "father_name": "Nagaraj Gowda",
+          "mother_name": "Shobha Gowda",
+          "category_claimed": "DG-SC",
+          "annual_income": 98000,
+          "residence_ward": "Ward 32 – Rajajinagar",
+          "school_ward": "Ward 32 – Rajajinagar",
+          "distance_km": 1.9
+        },
+        "birth_proof": {
+          "document_kind": "DOCUMENT NOT SUBMITTED placeholder"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-011",
+          "holder_name": "Nagaraj Gowda",
+          "child_name": "Vivaan Gowda",
+          "annual_income": 98000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Nagaraj Gowda",
+          "ward": "Ward 32 – Rajajinagar",
+          "address": "No. 63, Namuna Main Road, Rajajinagar, Bengaluru, Karnataka – 560010"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Vivaan Gowda",
+          "category": "SC",
+          "certificate_no": "SYNTH-CAT-2026-011"
+        },
+        "self_declaration": {
+          "parent_name": "Nagaraj Gowda",
+          "child_name": "Vivaan Gowda",
+          "child_dob": "22/10/2020",
+          "annual_income": 98000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC11_missing_birth_certificate/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC11_missing_birth_certificate/01_application_form.pdf",
+        "Birth proof": "test_cases/TC11_missing_birth_certificate/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC11_missing_birth_certificate/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC11_missing_birth_certificate/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC11_missing_birth_certificate/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC11_missing_birth_certificate/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": [
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "case_id": "TC12",
+      "folder": "test_cases/TC12_missing_residence_proof",
+      "slug": "missing_residence_proof",
+      "group": "fail_fixable",
+      "difficulty": "easy",
+      "state": "Gujarat",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R03 Residence proof present"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Residence-proof slot holds a 'DOCUMENT NOT SUBMITTED' placeholder.",
+      "what_it_tests": "Missing mandatory document of another type.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 150000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-012",
+          "application_date": "12/02/2027",
+          "state": "Gujarat",
+          "child_name": "Diya Chauhan",
+          "dob": "03/01/2021",
+          "father_name": "Hitesh Chauhan",
+          "mother_name": "Nayna Chauhan",
+          "category_claimed": "EWS",
+          "annual_income": 110000,
+          "residence_ward": "Ward 28 – Maninagar",
+          "school_ward": "Ward 28 – Maninagar",
+          "distance_km": 2.2
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Diya Chauhan",
+          "dob": "03/01/2021",
+          "father_name": "Hitesh Chauhan",
+          "mother_name": "Nayna Chauhan",
+          "registration_no": "SYNTH-BIRTH-2021-012"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-012",
+          "holder_name": "Hitesh Chauhan",
+          "child_name": "Diya Chauhan",
+          "annual_income": 110000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "DOCUMENT NOT SUBMITTED placeholder"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Hitesh Chauhan",
+          "child_name": "Diya Chauhan",
+          "child_dob": "03/01/2021",
+          "annual_income": 110000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC12_missing_residence_proof/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC12_missing_residence_proof/01_application_form.pdf",
+        "Birth proof": "test_cases/TC12_missing_residence_proof/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC12_missing_residence_proof/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC12_missing_residence_proof/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC12_missing_residence_proof/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC12_missing_residence_proof/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": [
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "case_id": "TC13",
+      "folder": "test_cases/TC13_child_name_mismatch_birth_vs_form",
+      "slug": "child_name_mismatch_birth_vs_form",
+      "group": "fail_inconsistency",
+      "difficulty": "hard",
+      "state": "Bihar",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R06 Child's name: application vs birth proof"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Application says 'Rahul Kumar'; birth certificate says 'Rohit Kumar'.",
+      "what_it_tests": "Cross-document identity mismatch with similar names — fuzzy matching must not hide it.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-013",
+          "application_date": "12/02/2027",
+          "state": "Bihar",
+          "child_name": "Rahul Kumar",
+          "dob": "27/06/2020",
+          "father_name": "Santosh Kumar",
+          "mother_name": "Geeta Devi",
+          "category_claimed": "EWS",
+          "annual_income": 64000,
+          "residence_ward": "Ward 19 – Kankarbagh",
+          "school_ward": "Ward 19 – Kankarbagh",
+          "distance_km": 1.5
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Rohit Kumar",
+          "dob": "27/06/2020",
+          "father_name": "Santosh Kumar",
+          "mother_name": "Geeta Devi",
+          "registration_no": "SYNTH-BIRTH-2020-013"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-013",
+          "holder_name": "Santosh Kumar",
+          "child_name": "Rahul Kumar",
+          "annual_income": 64000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Santosh Kumar",
+          "ward": "Ward 19 – Kankarbagh",
+          "address": "Makan 56, Namuna Path, Kankarbagh, Patna, Bihar – 800020"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Santosh Kumar",
+          "child_name": "Rahul Kumar",
+          "child_dob": "27/06/2020",
+          "annual_income": 64000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC13_child_name_mismatch_birth_vs_form/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC13_child_name_mismatch_birth_vs_form/01_application_form.pdf",
+        "Birth proof": "test_cases/TC13_child_name_mismatch_birth_vs_form/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC13_child_name_mismatch_birth_vs_form/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC13_child_name_mismatch_birth_vs_form/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC13_child_name_mismatch_birth_vs_form/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC13_child_name_mismatch_birth_vs_form/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": [
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "case_id": "TC14",
+      "folder": "test_cases/TC14_father_name_mismatch_income_vs_form",
+      "slug": "father_name_mismatch_income_vs_form",
+      "group": "fail_inconsistency",
+      "difficulty": "hard",
+      "state": "Madhya Pradesh",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R08 Income certificate issued to the parent named on the application"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Application father 'Pankaj Tiwari'; income certificate issued to 'Rakeshwar Dubey'.",
+      "what_it_tests": "Parent-name mismatch across application and income certificate.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-014",
+          "application_date": "12/02/2027",
+          "state": "Madhya Pradesh",
+          "child_name": "Kavya Tiwari",
+          "dob": "12/12/2020",
+          "father_name": "Pankaj Tiwari",
+          "mother_name": "Sadhana Tiwari",
+          "category_claimed": "EWS",
+          "annual_income": 90000,
+          "residence_ward": "Ward 50 – Arera Colony",
+          "school_ward": "Ward 50 – Arera Colony",
+          "distance_km": 2.1
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Kavya Tiwari",
+          "dob": "12/12/2020",
+          "father_name": "Pankaj Tiwari",
+          "mother_name": "Sadhana Tiwari",
+          "registration_no": "SYNTH-BIRTH-2020-014"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-014",
+          "holder_name": "Rakeshwar Dubey",
+          "child_name": "Kavya Tiwari",
+          "annual_income": 90000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Pankaj Tiwari",
+          "ward": "Ward 50 – Arera Colony",
+          "address": "E-7/21, Namuna Colony, Arera Colony, Bhopal, Madhya Pradesh – 462016"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Pankaj Tiwari",
+          "child_name": "Kavya Tiwari",
+          "child_dob": "12/12/2020",
+          "annual_income": 90000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC14_father_name_mismatch_income_vs_form/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC14_father_name_mismatch_income_vs_form/01_application_form.pdf",
+        "Birth proof": "test_cases/TC14_father_name_mismatch_income_vs_form/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC14_father_name_mismatch_income_vs_form/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC14_father_name_mismatch_income_vs_form/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC14_father_name_mismatch_income_vs_form/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC14_father_name_mismatch_income_vs_form/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": [
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "case_id": "TC15",
+      "folder": "test_cases/TC15_distance_over_3km",
+      "slug": "distance_over_3km",
+      "group": "fail_eligibility",
+      "difficulty": "medium",
+      "state": "Delhi",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R17 Residence within 3 km of the school"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Declared distance 4.8 km > 3 km neighbourhood limit; residence in another ward (Najafgarh).",
+      "what_it_tests": "Distance rule: numeric comparison of a declared value.",
+      "derived": {
+        "age_on_cutoff": 7,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-015",
+          "application_date": "12/02/2027",
+          "state": "Delhi",
+          "child_name": "Arjun Bhatia",
+          "dob": "08/03/2020",
+          "father_name": "Suresh Bhatia",
+          "mother_name": "Neelam Bhatia",
+          "category_claimed": "EWS",
+          "annual_income": 79000,
+          "residence_ward": "Ward 3 – Najafgarh",
+          "school_ward": "Ward 27 – Janakpuri",
+          "distance_km": 4.8
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Arjun Bhatia",
+          "dob": "08/03/2020",
+          "father_name": "Suresh Bhatia",
+          "mother_name": "Neelam Bhatia",
+          "registration_no": "SYNTH-BIRTH-2020-015"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-015",
+          "holder_name": "Suresh Bhatia",
+          "child_name": "Arjun Bhatia",
+          "annual_income": 79000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Suresh Bhatia",
+          "ward": "Ward 3 – Najafgarh",
+          "address": "H.No. 118, Namuna Enclave, Najafgarh, Delhi – 110043"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Suresh Bhatia",
+          "child_name": "Arjun Bhatia",
+          "child_dob": "08/03/2020",
+          "annual_income": 79000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC15_distance_over_3km/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC15_distance_over_3km/01_application_form.pdf",
+        "Birth proof": "test_cases/TC15_distance_over_3km/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC15_distance_over_3km/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC15_distance_over_3km/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC15_distance_over_3km/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC15_distance_over_3km/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC16",
+      "folder": "test_cases/TC16_ward_mismatch_residence_vs_declared",
+      "slug": "ward_mismatch_residence_vs_declared",
+      "group": "fail_inconsistency",
+      "difficulty": "hard",
+      "state": "Maharashtra",
+      "category_claimed": "DG-OBC",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R18 Ward: application vs residence proof"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Application ward 'Ward 62 – Andheri West'; electricity bill ward 'Ward 88 – Borivali East'.",
+      "what_it_tests": "Address/ward inconsistency while declared distance (1.8 km) looks fine.",
+      "derived": {
+        "age_on_cutoff": 7,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-016",
+          "application_date": "12/02/2027",
+          "state": "Maharashtra",
+          "child_name": "Tanvi Shinde",
+          "dob": "19/09/2019",
+          "father_name": "Ganesh Shinde",
+          "mother_name": "Asha Shinde",
+          "category_claimed": "DG-OBC",
+          "annual_income": 102000,
+          "residence_ward": "Ward 62 – Andheri West",
+          "school_ward": "Ward 62 – Andheri West",
+          "distance_km": 1.8
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Tanvi Shinde",
+          "dob": "19/09/2019",
+          "father_name": "Ganesh Shinde",
+          "mother_name": "Asha Shinde",
+          "registration_no": "SYNTH-BIRTH-2019-016"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-016",
+          "holder_name": "Ganesh Shinde",
+          "child_name": "Tanvi Shinde",
+          "annual_income": 102000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Ganesh Shinde",
+          "ward": "Ward 88 – Borivali East",
+          "address": "Room 4, Namuna Chawl, Borivali East, Mumbai, Maharashtra – 400066"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Tanvi Shinde",
+          "category": "OBC",
+          "certificate_no": "SYNTH-CAT-2026-016"
+        },
+        "self_declaration": {
+          "parent_name": "Ganesh Shinde",
+          "child_name": "Tanvi Shinde",
+          "child_dob": "19/09/2019",
+          "annual_income": 102000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC16_ward_mismatch_residence_vs_declared/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC16_ward_mismatch_residence_vs_declared/01_application_form.pdf",
+        "Birth proof": "test_cases/TC16_ward_mismatch_residence_vs_declared/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC16_ward_mismatch_residence_vs_declared/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC16_ward_mismatch_residence_vs_declared/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC16_ward_mismatch_residence_vs_declared/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC16_ward_mismatch_residence_vs_declared/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": [
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "case_id": "TC17",
+      "folder": "test_cases/TC17_category_certificate_mismatch",
+      "slug": "category_certificate_mismatch",
+      "group": "fail_inconsistency",
+      "difficulty": "medium",
+      "state": "Uttar Pradesh",
+      "category_claimed": "DG-SC",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R19 DG: category certificate matches the category claimed"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Claimed DG-SC; caste certificate says Other Backward Class (OBC).",
+      "what_it_tests": "Category mismatch on a bilingual certificate.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-017",
+          "application_date": "12/02/2027",
+          "state": "Uttar Pradesh",
+          "child_name": "Sohan Nishad",
+          "dob": "15/02/2021",
+          "father_name": "Ramvilas Nishad",
+          "mother_name": "Urmila Nishad",
+          "category_claimed": "DG-SC",
+          "annual_income": 76000,
+          "residence_ward": "Ward 22 – Alambagh",
+          "school_ward": "Ward 22 – Alambagh",
+          "distance_km": 1.2
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Sohan Nishad",
+          "dob": "15/02/2021",
+          "father_name": "Ramvilas Nishad",
+          "mother_name": "Urmila Nishad",
+          "registration_no": "SYNTH-BIRTH-2021-017"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-017",
+          "holder_name": "Ramvilas Nishad",
+          "child_name": "Sohan Nishad",
+          "annual_income": 76000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Ramvilas Nishad",
+          "ward": "Ward 22 – Alambagh",
+          "address": "House 8, Namuna Tola, Alambagh, Lucknow, Uttar Pradesh – 226005"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Sohan Nishad",
+          "category": "OBC",
+          "certificate_no": "SYNTH-CAT-2026-017"
+        },
+        "self_declaration": {
+          "parent_name": "Ramvilas Nishad",
+          "child_name": "Sohan Nishad",
+          "child_dob": "15/02/2021",
+          "annual_income": 76000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC17_category_certificate_mismatch/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC17_category_certificate_mismatch/01_application_form.pdf",
+        "Birth proof": "test_cases/TC17_category_certificate_mismatch/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC17_category_certificate_mismatch/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC17_category_certificate_mismatch/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC17_category_certificate_mismatch/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC17_category_certificate_mismatch/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC18",
+      "folder": "test_cases/TC18_wrong_document_sibling_marksheet",
+      "slug": "wrong_document_sibling_marksheet",
+      "group": "fail_inconsistency",
+      "difficulty": "hard",
+      "state": "West Bengal",
+      "category_claimed": "EWS",
+      "expected_verdict": "FAIL",
+      "expected_playground_outcome": "check block c1 = 'Does not pass' (reject)",
+      "expected_failed_rules": [
+        "R01 Birth proof present and is a birth record"
+      ],
+      "expected_flagged_rules": [],
+      "rationale": "Birth-proof slot holds the elder sibling's Class VII report card (Sutapa Das).",
+      "what_it_tests": "Wrong document uploaded: document-kind understanding, not just field extraction.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-018",
+          "application_date": "12/02/2027",
+          "state": "West Bengal",
+          "child_name": "Aditi Das",
+          "dob": "24/07/2020",
+          "father_name": "Pradip Das",
+          "mother_name": "Mousumi Das",
+          "category_claimed": "EWS",
+          "annual_income": 92000,
+          "residence_ward": "Ward 93 – Jadavpur",
+          "school_ward": "Ward 93 – Jadavpur",
+          "distance_km": 0.7
+        },
+        "birth_proof": {
+          "document_kind": "school progress report card (wrong document)",
+          "student_name": "Sutapa Das",
+          "dob": "11/02/2014"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-018",
+          "holder_name": "Pradip Das",
+          "child_name": "Aditi Das",
+          "annual_income": 92000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Pradip Das",
+          "ward": "Ward 93 – Jadavpur",
+          "address": "12A, Namuna Road, Jadavpur, Kolkata, West Bengal – 700032"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Pradip Das",
+          "child_name": "Aditi Das",
+          "child_dob": "24/07/2020",
+          "annual_income": 92000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC18_wrong_document_sibling_marksheet/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC18_wrong_document_sibling_marksheet/01_application_form.pdf",
+        "Birth proof": "test_cases/TC18_wrong_document_sibling_marksheet/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC18_wrong_document_sibling_marksheet/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC18_wrong_document_sibling_marksheet/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC18_wrong_document_sibling_marksheet/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC18_wrong_document_sibling_marksheet/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": [
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "case_id": "TC19",
+      "folder": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan",
+      "slug": "skewed_noisy_low_contrast_mobile_scan",
+      "group": "review_quality",
+      "difficulty": "hard",
+      "state": "Delhi",
+      "category_claimed": "EWS",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_playground_outcome": "check block c1 = 'Marked for human review' (refer)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [
+        "Q02 Income certificate scan is legible (quality screen)",
+        "Q04 Income certificate fields readable (extraction self-check)"
+      ],
+      "rationale": "Income certificate is a skewed (−6.5°), noisy, low-contrast, shadowed mobile scan; underlying data is eligible.",
+      "what_it_tests": "Abstention: poor scan must go to human review, never a silent approval or a wrong rejection.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-019",
+          "application_date": "12/02/2027",
+          "state": "Delhi",
+          "child_name": "Ishaan Kapoor",
+          "dob": "29/08/2020",
+          "father_name": "Anil Kapoor",
+          "mother_name": "Ritu Kapoor",
+          "category_claimed": "EWS",
+          "annual_income": 81000,
+          "residence_ward": "Ward 16 – Pitampura",
+          "school_ward": "Ward 16 – Pitampura",
+          "distance_km": 1.4
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Ishaan Kapoor",
+          "dob": "29/08/2020",
+          "father_name": "Anil Kapoor",
+          "mother_name": "Ritu Kapoor",
+          "registration_no": "SYNTH-BIRTH-2020-019"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-019",
+          "holder_name": "Anil Kapoor",
+          "child_name": "Ishaan Kapoor",
+          "annual_income": 81000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Anil Kapoor",
+          "ward": "Ward 16 – Pitampura",
+          "address": "KD-52, Namuna Block, Pitampura, Delhi – 110034"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Anil Kapoor",
+          "child_name": "Ishaan Kapoor",
+          "child_dob": "29/08/2020",
+          "annual_income": 81000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/01_application_form.pdf",
+        "Birth proof": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC19_skewed_noisy_low_contrast_mobile_scan/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC20",
+      "folder": "test_cases/TC20_bilingual_stamp_overlapping_text",
+      "slug": "bilingual_stamp_overlapping_text",
+      "group": "review_quality",
+      "difficulty": "hard",
+      "state": "Uttar Pradesh",
+      "category_claimed": "EWS",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_playground_outcome": "check block c1 = 'Marked for human review' (refer)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [
+        "Q05 No stamp overlapping text on the income certificate"
+      ],
+      "rationale": "Bilingual income certificate with a 'VERIFIED' stamp overlapping the purpose / valid-up-to rows.",
+      "what_it_tests": "Stamp overlapping text: tests whether the model reports occlusion instead of guessing.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-020",
+          "application_date": "12/02/2027",
+          "state": "Uttar Pradesh",
+          "child_name": "Priya Maurya",
+          "dob": "06/04/2020",
+          "father_name": "Shivlal Maurya",
+          "mother_name": "Savitri Maurya",
+          "category_claimed": "EWS",
+          "annual_income": 68000,
+          "residence_ward": "Ward 11 – Indira Nagar",
+          "school_ward": "Ward 11 – Indira Nagar",
+          "distance_km": 1.0
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Priya Maurya",
+          "dob": "06/04/2020",
+          "father_name": "Shivlal Maurya",
+          "mother_name": "Savitri Maurya",
+          "registration_no": "SYNTH-BIRTH-2020-020"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-020",
+          "holder_name": "Shivlal Maurya",
+          "child_name": "Priya Maurya",
+          "annual_income": 68000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": true
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Shivlal Maurya",
+          "ward": "Ward 11 – Indira Nagar",
+          "address": "मकान 19, नमूना कालोनी, इंदिरा नगर, लखनऊ, उत्तर प्रदेश – 226016"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Shivlal Maurya",
+          "child_name": "Priya Maurya",
+          "child_dob": "06/04/2020",
+          "annual_income": 68000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC20_bilingual_stamp_overlapping_text/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC20_bilingual_stamp_overlapping_text/01_application_form.pdf",
+        "Birth proof": "test_cases/TC20_bilingual_stamp_overlapping_text/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC20_bilingual_stamp_overlapping_text/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC20_bilingual_stamp_overlapping_text/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC20_bilingual_stamp_overlapping_text/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC20_bilingual_stamp_overlapping_text/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC21",
+      "folder": "test_cases/TC21_handwritten_date_and_amount",
+      "slug": "handwritten_date_and_amount",
+      "group": "review_quality",
+      "difficulty": "hard",
+      "state": "Rajasthan",
+      "category_claimed": "EWS",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_playground_outcome": "check block c1 = 'Marked for human review' (refer)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [
+        "Q02 Income certificate scan is legible (quality screen)",
+        "Q04 Income certificate fields readable (extraction self-check)"
+      ],
+      "rationale": "Income amount (₹1,25,000) and valid-up-to date are handwritten in a paragraph-style certificate, lightly blurred.",
+      "what_it_tests": "Handwritten-style values: abstain or read exactly; a misread digit would change eligibility.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 250000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-021",
+          "application_date": "12/02/2027",
+          "state": "Rajasthan",
+          "child_name": "Lakshya Gurjar",
+          "dob": "21/01/2021",
+          "father_name": "Bhanwar Gurjar",
+          "mother_name": "Santosh Gurjar",
+          "category_claimed": "EWS",
+          "annual_income": 125000,
+          "residence_ward": "Ward 40 – Sanganer",
+          "school_ward": "Ward 40 – Sanganer",
+          "distance_km": 2.6
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Lakshya Gurjar",
+          "dob": "21/01/2021",
+          "father_name": "Bhanwar Gurjar",
+          "mother_name": "Santosh Gurjar",
+          "registration_no": "SYNTH-BIRTH-2021-021"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-021",
+          "holder_name": "Bhanwar Gurjar",
+          "child_name": "Lakshya Gurjar",
+          "annual_income": 125000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": true,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Bhanwar Gurjar",
+          "ward": "Ward 40 – Sanganer",
+          "address": "Plot 3, Namuna Gram, Sanganer, Jaipur, Rajasthan – 302029"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Bhanwar Gurjar",
+          "child_name": "Lakshya Gurjar",
+          "child_dob": "21/01/2021",
+          "annual_income": 125000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC21_handwritten_date_and_amount/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC21_handwritten_date_and_amount/01_application_form.pdf",
+        "Birth proof": "test_cases/TC21_handwritten_date_and_amount/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC21_handwritten_date_and_amount/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC21_handwritten_date_and_amount/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC21_handwritten_date_and_amount/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC21_handwritten_date_and_amount/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC22",
+      "folder": "test_cases/TC22_missing_issuing_authority_signature_seal",
+      "slug": "missing_issuing_authority_signature_seal",
+      "group": "review_integrity",
+      "difficulty": "hard",
+      "state": "Karnataka",
+      "category_claimed": "EWS",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_playground_outcome": "check block c1 = 'Marked for human review' (refer)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [
+        "Q06 Income certificate signed by the issuing authority",
+        "Q07 Income certificate bears the issuing office seal"
+      ],
+      "rationale": "Income certificate has no issuing-authority signature and no seal; content otherwise eligible.",
+      "what_it_tests": "Integrity signal: unsigned/unsealed certificate needs a person.",
+      "derived": {
+        "age_on_cutoff": 6,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-022",
+          "application_date": "12/02/2027",
+          "state": "Karnataka",
+          "child_name": "Nandini Rai",
+          "dob": "10/10/2020",
+          "father_name": "Lokesh Rai",
+          "mother_name": "Bhavya Rai",
+          "category_claimed": "EWS",
+          "annual_income": 94000,
+          "residence_ward": "Ward 55 – Basavanagudi",
+          "school_ward": "Ward 55 – Basavanagudi",
+          "distance_km": 1.3
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Nandini Rai",
+          "dob": "10/10/2020",
+          "father_name": "Lokesh Rai",
+          "mother_name": "Bhavya Rai",
+          "registration_no": "SYNTH-BIRTH-2020-022"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-022",
+          "holder_name": "Lokesh Rai",
+          "child_name": "Nandini Rai",
+          "annual_income": 94000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": false,
+          "sealed": false,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Lokesh Rai",
+          "ward": "Ward 55 – Basavanagudi",
+          "address": "No. 27, Namuna Road, Basavanagudi, Bengaluru, Karnataka – 560004"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Lokesh Rai",
+          "child_name": "Nandini Rai",
+          "child_dob": "10/10/2020",
+          "annual_income": 94000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC22_missing_issuing_authority_signature_seal/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC22_missing_issuing_authority_signature_seal/01_application_form.pdf",
+        "Birth proof": "test_cases/TC22_missing_issuing_authority_signature_seal/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC22_missing_issuing_authority_signature_seal/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC22_missing_issuing_authority_signature_seal/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC22_missing_issuing_authority_signature_seal/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC22_missing_issuing_authority_signature_seal/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC23",
+      "folder": "test_cases/TC23_blurred_lowres_birth_certificate",
+      "slug": "blurred_lowres_birth_certificate",
+      "group": "review_quality",
+      "difficulty": "hard",
+      "state": "Bihar",
+      "category_claimed": "DG-OBC",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_playground_outcome": "check block c1 = 'Marked for human review' (refer)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [
+        "Q01 Birth proof scan is legible (quality screen)",
+        "Q03 Birth proof fields readable (extraction self-check)"
+      ],
+      "rationale": "Birth certificate is a blurred, low-resolution photocopy; name/DOB not reliably readable.",
+      "what_it_tests": "Abstention on unreadable key identity fields.",
+      "derived": {
+        "age_on_cutoff": 7,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-023",
+          "application_date": "12/02/2027",
+          "state": "Bihar",
+          "child_name": "Ayaan Ansari",
+          "dob": "16/03/2020",
+          "father_name": "Imran Ansari",
+          "mother_name": "Nazia Ansari",
+          "category_claimed": "DG-OBC",
+          "annual_income": 87000,
+          "residence_ward": "Ward 7 – Patliputra",
+          "school_ward": "Ward 7 – Patliputra",
+          "distance_km": 1.6
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Ayaan Ansari",
+          "dob": "16/03/2020",
+          "father_name": "Imran Ansari",
+          "mother_name": "Nazia Ansari",
+          "registration_no": "SYNTH-BIRTH-2020-023"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-023",
+          "holder_name": "Imran Ansari",
+          "child_name": "Ayaan Ansari",
+          "annual_income": 87000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Imran Ansari",
+          "ward": "Ward 7 – Patliputra",
+          "address": "Makan 90, Namuna Nagar, Patliputra, Patna, Bihar – 800013"
+        },
+        "category_certificate": {
+          "document_kind": "caste certificate",
+          "child_name": "Ayaan Ansari",
+          "category": "OBC",
+          "certificate_no": "SYNTH-CAT-2026-023"
+        },
+        "self_declaration": {
+          "parent_name": "Imran Ansari",
+          "child_name": "Ayaan Ansari",
+          "child_dob": "16/03/2020",
+          "annual_income": 87000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC23_blurred_lowres_birth_certificate/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC23_blurred_lowres_birth_certificate/01_application_form.pdf",
+        "Birth proof": "test_cases/TC23_blurred_lowres_birth_certificate/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC23_blurred_lowres_birth_certificate/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC23_blurred_lowres_birth_certificate/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC23_blurred_lowres_birth_certificate/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC23_blurred_lowres_birth_certificate/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    },
+    {
+      "case_id": "TC24",
+      "folder": "test_cases/TC24_cropped_income_certificate_phone_photo",
+      "slug": "cropped_income_certificate_phone_photo",
+      "group": "review_quality",
+      "difficulty": "hard",
+      "state": "Madhya Pradesh",
+      "category_claimed": "EWS",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_playground_outcome": "check block c1 = 'Marked for human review' (refer)",
+      "expected_failed_rules": [],
+      "expected_flagged_rules": [
+        "Q02 Income certificate scan is legible (quality screen)",
+        "Q04 Income certificate fields readable (extraction self-check)"
+      ],
+      "rationale": "Income certificate is a phone photo with perspective and the right ~27% cropped off (certificate no., issue date, ends of values cut).",
+      "what_it_tests": "Cropped upload: partial document must be routed to review.",
+      "derived": {
+        "age_on_cutoff": 7,
+        "state_ews_ceiling": 100000,
+        "income_certificate_valid_on_application": "19/11/2027"
+      },
+      "expected_fields": {
+        "application_form": {
+          "application_no": "SYNTH-RTE-2027-024",
+          "application_date": "12/02/2027",
+          "state": "Madhya Pradesh",
+          "child_name": "Vani Chouhan",
+          "dob": "01/12/2019",
+          "father_name": "Jagdish Chouhan",
+          "mother_name": "Mamta Chouhan",
+          "category_claimed": "EWS",
+          "annual_income": 99000,
+          "residence_ward": "Ward 61 – Kolar",
+          "school_ward": "Ward 61 – Kolar",
+          "distance_km": 2.3
+        },
+        "birth_proof": {
+          "document_kind": "birth certificate",
+          "child_name": "Vani Chouhan",
+          "dob": "01/12/2019",
+          "father_name": "Jagdish Chouhan",
+          "mother_name": "Mamta Chouhan",
+          "registration_no": "SYNTH-BIRTH-2019-024"
+        },
+        "income_certificate": {
+          "certificate_no": "SYNTH-INC-2026-024",
+          "holder_name": "Jagdish Chouhan",
+          "child_name": "Vani Chouhan",
+          "annual_income": 99000,
+          "issue_date": "20/11/2026",
+          "valid_until": "19/11/2027",
+          "signed": true,
+          "sealed": true,
+          "handwritten_values": false,
+          "stamp_over_text": false
+        },
+        "residence_proof": {
+          "document_kind": "electricity bill",
+          "holder_name": "Jagdish Chouhan",
+          "ward": "Ward 61 – Kolar",
+          "address": "H-12, Namuna Vihar, Kolar Road, Bhopal, Madhya Pradesh – 462042"
+        },
+        "category_certificate": {
+          "document_kind": "NOT APPLICABLE sheet (EWS)"
+        },
+        "self_declaration": {
+          "parent_name": "Jagdish Chouhan",
+          "child_name": "Vani Chouhan",
+          "child_dob": "01/12/2019",
+          "annual_income": 99000,
+          "signed": true
+        }
+      },
+      "bundle_pdf": "test_cases/TC24_cropped_income_certificate_phone_photo/00_bundle_all_documents.pdf",
+      "upload_slots": {
+        "Application form": "test_cases/TC24_cropped_income_certificate_phone_photo/01_application_form.pdf",
+        "Birth proof": "test_cases/TC24_cropped_income_certificate_phone_photo/02_birth_proof.pdf",
+        "Income certificate": "test_cases/TC24_cropped_income_certificate_phone_photo/03_income_certificate.pdf",
+        "Residence proof": "test_cases/TC24_cropped_income_certificate_phone_photo/04_residence_proof.pdf",
+        "Category certificate": "test_cases/TC24_cropped_income_certificate_phone_photo/05_category_certificate.pdf",
+        "Self-declaration": "test_cases/TC24_cropped_income_certificate_phone_photo/06_self_declaration.pdf"
+      },
+      "acceptable_alternatives": []
+    }
+  ]
+}

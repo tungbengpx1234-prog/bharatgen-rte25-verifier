@@ -1,0 +1,66 @@
+{
+  "id": "rtenaive2",
+  "name": "Baseline (naive) - RTE 25% eligibility decided directly by Patram 1.5",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "RTE 25% application pack (full merged 7-page PDF)",
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "application_pack",
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Decide RTE 25% eligibility from the whole pack",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "verdict",
+          "kind": "str",
+          "hint": "RTE 25% eligibility of this pack: PASS, FAIL or NEEDS_REVIEW"
+        },
+        {
+          "key": "primary_reason",
+          "kind": "str",
+          "hint": "Main reason for the verdict, one short sentence"
+        },
+        {
+          "key": "child_name",
+          "kind": "str",
+          "hint": "Name of the child on the application form"
+        },
+        {
+          "key": "annual_income_inr",
+          "kind": "money",
+          "hint": "Annual family income in rupees, number only"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Review the RTE 25% verdict",
+      "after": [
+        "e1"
+      ],
+      "type": "review",
+      "instruction": "Check the verdict Patram 1.5 gave for this pack (PASS, FAIL or NEEDS_REVIEW) and its primary reason, then approve or correct it.",
+      "editable": true,
+      "when": null
+    }
+  ],
+  "version": 2
+}

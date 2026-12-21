@@ -1,0 +1,489 @@
+{
+  "id": "1h5l09o",
+  "name": "KYC verification",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "PAN card",
+      "type": "document",
+      "expected": "PAN card",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": "pan-card-meera",
+      "fileName": null,
+      "slot": "PAN card",
+      "after": []
+    },
+    {
+      "id": "d2",
+      "title": "Aadhaar card",
+      "type": "document",
+      "expected": "Aadhaar card, front and back",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": "aadhaar-card-meera-masked",
+      "fileName": null,
+      "slot": "Aadhaar card",
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Account opening form",
+      "type": "document",
+      "expected": "bank account opening form, filled in",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": "form-sbi-account-meera-typed",
+      "fileName": null,
+      "slot": "Account opening form",
+      "after": [
+        "d2"
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "From the PAN card",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "pan_number",
+          "kind": "code",
+          "hint": ""
+        },
+        {
+          "key": "name",
+          "kind": "str",
+          "hint": "as printed, in English"
+        },
+        {
+          "key": "father_name",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "date_of_birth",
+          "kind": "date",
+          "hint": ""
+        },
+        {
+          "key": "photo_present",
+          "kind": "bool",
+          "hint": "true if the card shows the holder's photograph"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "From the Aadhaar card",
+      "after": [
+        "d2"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "name_english",
+          "kind": "str",
+          "hint": "the name as printed in English, in Latin letters"
+        },
+        {
+          "key": "name_hindi",
+          "kind": "str",
+          "hint": "the name as printed in Hindi, in Devanagari script"
+        },
+        {
+          "key": "date_of_birth",
+          "kind": "date",
+          "hint": ""
+        },
+        {
+          "key": "aadhaar_number",
+          "kind": "code",
+          "hint": "exactly as printed: 12 digits, or masked as XXXXXXXX1234"
+        },
+        {
+          "key": "aadhaar_last4",
+          "kind": "code",
+          "hint": "the last 4 digits of the Aadhaar number"
+        },
+        {
+          "key": "pin_english",
+          "kind": "code",
+          "hint": "the 6-digit PIN code printed at the end of the English address line"
+        },
+        {
+          "key": "pin_hindi",
+          "kind": "code",
+          "hint": "the 6-digit PIN code printed at the end of the Hindi (Devanagari) address line, in digits"
+        },
+        {
+          "key": "address_english",
+          "kind": "str",
+          "hint": "the English address after Address:, without the C/O name"
+        },
+        {
+          "key": "photo_present",
+          "kind": "bool",
+          "hint": "true if the card shows the holder's photograph"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e3",
+      "title": "From the account opening form",
+      "after": [
+        "d3"
+      ],
+      "type": "extract",
+      "doc": "d3",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "name",
+          "kind": "str",
+          "hint": "first name and last name typed under 1. Name"
+        },
+        {
+          "key": "date_of_birth",
+          "kind": "date",
+          "hint": ""
+        },
+        {
+          "key": "pan",
+          "kind": "code",
+          "hint": "22. PAN, as typed in the boxes"
+        },
+        {
+          "key": "aadhaar_on_form",
+          "kind": "code",
+          "hint": "C. Document No/Identification Number, exactly as typed, with the X marks"
+        },
+        {
+          "key": "aadhaar_last4",
+          "kind": "code",
+          "hint": "the last 4 digits of the Document No/Identification Number in C"
+        },
+        {
+          "key": "address",
+          "kind": "str",
+          "hint": "D. Address details: both address lines, then city, state and PIN"
+        },
+        {
+          "key": "pin",
+          "kind": "code",
+          "hint": "Pin under D. Address details, in digits"
+        },
+        {
+          "key": "occupation",
+          "kind": "str",
+          "hint": "12. Occupation Type: the label of the box that is crossed"
+        },
+        {
+          "key": "annual_income",
+          "kind": "money",
+          "hint": "14. Annual Income Rs."
+        },
+        {
+          "key": "pep",
+          "kind": "str",
+          "hint": "20. the label of the box crossed (Politically exposed Person, Related to politically exposed Person, None), or 'none ticked'"
+        },
+        {
+          "key": "photo_pasted",
+          "kind": "bool",
+          "hint": "true if a photograph is pasted in the PHOTO box of section G, false if the box is empty"
+        },
+        {
+          "key": "signature_present",
+          "kind": "bool",
+          "hint": "true if the applicant signed in the Signature/Thumb impression box of section G"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "KYC checks",
+      "after": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "o3i2xdl",
+          "field": "e1.pan_number",
+          "op": "valid",
+          "value": "pan",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "yw5a0mj",
+          "field": "",
+          "op": "equals",
+          "value": "P",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "mid(e1.pan_number, 4, 1)",
+          "label": "PAN holder type (4th letter)"
+        },
+        {
+          "id": "zqvmkqa",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "mid(e1.pan_number, 5, 1) == mid(lastword(e1.name), 1, 1)",
+          "label": "PAN 5th letter is the surname's initial"
+        },
+        {
+          "id": "nz4tsa5",
+          "field": "e1.pan_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e3.pan",
+          "severity": "flag"
+        },
+        {
+          "id": "5vqq9n7",
+          "field": "e1.name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e2.name_english",
+          "severity": "fail"
+        },
+        {
+          "id": "3597c1p",
+          "field": "e1.name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e3.name",
+          "severity": "flag"
+        },
+        {
+          "id": "7otaa1n",
+          "field": "e1.date_of_birth",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.date_of_birth",
+          "severity": "fail"
+        },
+        {
+          "id": "334g4rc",
+          "field": "e1.date_of_birth",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e3.date_of_birth",
+          "severity": "flag"
+        },
+        {
+          "id": "mi1aqfb",
+          "field": "e1.date_of_birth",
+          "op": "age_at_least",
+          "value": "18",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "1ggjleu",
+          "field": "e2.aadhaar_number",
+          "op": "valid",
+          "value": "aadhaar_masked",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "dus89ak",
+          "field": "e3.aadhaar_on_form",
+          "op": "contains",
+          "value": "X",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "xd41t42",
+          "field": "e3.aadhaar_last4",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.aadhaar_last4",
+          "severity": "flag"
+        },
+        {
+          "id": "ea762ur",
+          "field": "e2.pin_english",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.pin_hindi",
+          "severity": "fail"
+        },
+        {
+          "id": "0fu1c94",
+          "field": "e3.address",
+          "op": "name_match",
+          "value": "",
+          "value2": "80",
+          "other": "e2.address_english",
+          "severity": "flag"
+        },
+        {
+          "id": "flx03qb",
+          "field": "e2.pin_english",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e3.pin",
+          "severity": "flag"
+        },
+        {
+          "id": "tlnle97",
+          "field": "e1.photo_present",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "pqg2lgs",
+          "field": "e2.photo_present",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "iabjojd",
+          "field": "e3.photo_pasted",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "vkwhrku",
+          "field": "e3.signature_present",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "53qm8tz",
+          "field": "",
+          "op": "not_equals",
+          "value": "High",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(has(e3.pep, \"exposed\"), \"High\", if(e3.annual_income > 5000000 || has(e3.occupation, \"bullion\", \"jeweller\", \"pawn\", \"real estate\"), \"Medium\", \"Low\"))",
+          "key": "risk",
+          "label": "Risk grade (RBI KYC MD risk categorisation)"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Maker",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "Maker: go through the checks that need a person (a value that differs, a missing photo) and correct a misread value. Approve to pass it to the checker, or refer it back to the customer.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "Enhanced due diligence",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "High risk: collect source of funds and senior management approval before the account is opened (RBI KYC MD, EDD).",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "risk",
+            "op": "equals",
+            "value": "High"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "title": "Checker",
+      "after": [
+        "r1",
+        "r2"
+      ],
+      "type": "review",
+      "instruction": "Checker: a second person confirms the maker's work. Approve to open the account, or turn it down.",
+      "editable": true,
+      "when": {
+        "block": "r1",
+        "field": "outcome",
+        "op": "not_equals",
+        "value": "reject"
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Verify the PAN with the NSDL (Protean) PAN service and check it is linked to the Aadhaar",
+    "Authenticate the Aadhaar with UIDAI e-KYC (OTP or biometric), or read the offline XML",
+    "Match the photo to a live selfie (V-CIP), with a liveness check",
+    "Screen the name against sanctions and PEP lists",
+    "Upload the record to CKYC (CERSAI) and note the KYC identifier"
+  ]
+}
