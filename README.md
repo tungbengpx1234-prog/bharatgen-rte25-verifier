@@ -8,17 +8,17 @@ A no-code BharatGen Playground workflow that checks a 7-page **RTE 25% admission
 | **FAIL** | At least one hard rule failed (missing document, age, income, expiry, mismatch, distance, category) | Reject with a defect notice naming the rules |
 | **NEEDS_REVIEW** | No hard rule failed, but something cannot be verified automatically (poor/cropped scan, stamp over text, handwriting, missing signature/seal) | Escalate to a verification officer |
 
-**Design principle:** Patram 1.5 only *reads* the documents. Eligibility, cross-document consistency and routing are decided by **34 fixed rules** in a Check block, and a person confirms every branch. The model is never asked to make the final eligibility decision.
+**Design principle:** Patram 1.5 only *reads* the documents. Eligibility, cross-document consistency and routing are decided by the Check block, which contains **34 entries: 30 validation checks (18 hard-fail checks and 12 review flags) and 4 routing calculations**, and a person confirms every branch. The model is never asked to make the final eligibility decision.
 
 ---
 
 ## 1. Why a 3-way split
 
-BharatGen Playground limits a single question to **4 pages**. Running a naive workflow that sends the whole 7-page merged pack to one Extract fails immediately with:
+BharatGen Playground limits a single question to **4 pages**. The author reports that a naive workflow sending the whole 7-page merged pack to one Extract fails immediately with:
 
 > `HTTP 400: "A question can include up to 4 pages. Each page uses a lot of the model's memory."`
 
-(observed live; no credits charged). A one-upload, one-Extract baseline therefore cannot produce any verdict on these packs. The flagship splits each pack into three uploads of **2 + 2 + 3 pages**, so every Extract stays within the limit.
+(author-reported as observed live; no credits charged). On the author's report, a one-upload, one-Extract baseline therefore cannot produce any verdict on these packs. The flagship splits each pack into three uploads of **2 + 2 + 3 pages**, so every Extract stays within the limit.
 
 ![Architecture](charts/architecture_diagram.png)
 
@@ -30,7 +30,7 @@ BharatGen Playground limits a single question to **4 pages**. Running a naive wo
 | 4 | `e1` Extract | d1 | 13 application-form fields | 5 |
 | 5 | `e2` Extract | d2 (after e1) | 16 birth-proof / income fields incl. legibility, signature, seal, stamp, handwriting | 5 |
 | 6 | `e3` Extract | d3 (after e2) | 14 residence / category / declaration fields incl. completeness and tampering | 5 |
-| 7 | `c1` Check | e1, e2, e3 | 34 deterministic rules (R01–R20 hard rules, Q03–Q13 quality/integrity flags) + route figures | 0 |
+| 7 | `c1` Check | e1, e2, e3 | 34 entries: 30 validation checks (18 hard-fail checks + 12 review flags) + 4 routing calculations | 0 |
 | 8 | `r_pass` / `r_fail` / `r_review` | c1 | Conditional Review: `route_pass = true` → PASS; `route_fail = true` → FAIL; neither → NEEDS_REVIEW | 0 |
 
 **Cost: 15 credits per pack.**
@@ -57,8 +57,8 @@ The JSON uses only block types, keys, rule operators and formula functions found
 ## 3. Evaluation data
 
 - **24 synthetic packs**, TC01–TC24: 6 clean PASS, 12 FAIL (eligibility, missing/fixable documents, cross-document inconsistencies), 6 NEEDS_REVIEW (scan quality and integrity). Difficulty: 6 easy, 8 medium, 10 hard. States: Delhi, Maharashtra, Karnataka, Uttar Pradesh, Rajasthan, West Bengal, Gujarat, Bihar, Madhya Pradesh. Layouts include bilingual Hindi–English certificates, paragraph-style certificates, ration cards, domicile certificates and hospital birth records.
-- **Ground truth pre-registered before any Playground run** (`expected_outcomes.csv` / `.json`, SHA-256 in `expected_outcomes.sha256`). For TC11–TC14, TC16 and TC18 (missing or inconsistent documents) NEEDS_REVIEW was pre-registered as an acceptable alternative to FAIL.
-- All documents are synthetic: fictional people, offices marked "(Specimen)", `SYNTH-…` numbers, and a `SYNTHETIC TEST DOCUMENT — NOT FOR OFFICIAL USE` footer on every page.
+- **Ground truth pre-registered before any Playground run, as recorded by the authors** (`expected_outcomes.csv` / `.json`, SHA-256 in `expected_outcomes.sha256`). The recorded preregistration timestamp precedes the run timestamps, but both are author-supplied and the first public commit was later, so this does not independently prove the pre-run freeze. For TC11–TC14, TC16 and TC18 (missing or inconsistent documents) NEEDS_REVIEW was pre-registered as an acceptable alternative to FAIL.
+- All documents are synthetic: fictional people, offices marked "(Specimen)", `SYNTH-…` numbers, and synthetic/specimen markings on every page (of the 168 reviewed split-PDF pages, 137 show the complete red `SYNTHETIC TEST DOCUMENT — NOT FOR OFFICIAL USE` footer, 28 have it absent or clipped, and 3 show it degraded or partly occluded).
 
 ---
 
@@ -81,7 +81,7 @@ Each export has two verdict signals, and they differ on one case (TC11):
 | False auto-approval: hard FAIL → PASS | **0/12 = 0%** | same |
 | False rejection: PASS → FAIL / NEEDS_REVIEW | **0/6 = 0%** | same |
 
-Field extraction: **741/746** compared fields match ground truth (**99.3%**).
+Audited field comparisons matched: **741/746 (99.3%)**. The workflow requests 43 extraction fields. The audit evaluates 32 selected keys across 24 cases: 768 possible comparison slots, excluding 22 slots whose ground-truth key was absent. Of the remaining 746 field comparisons, 741 matched under the audit’s documented normalization (99.3%). This is not accuracy across all 43 extraction fields or an overall measure of scan-quality and integrity detection.
 
 ![Confusion matrix](charts/confusion_matrix_live_24.png)
 
@@ -134,7 +134,7 @@ Patram 1.5 returned `birth_legible = true` and misread the date of birth as `16/
 **TC24 — cropped phone photo of the income certificate (expected NEEDS_REVIEW; got PASS ❌, auto-approved).**
 The right ~27% of the certificate is cut off. Patram 1.5 returned `income_legible = true` and every compared value correctly, so no quality flag fired. The values were right; the quality self-assessment was wrong.
 
-**Takeaway and next step.** The deterministic rules are only as good as the quality signals the model reports. The two auto-approvals (TC22, TC24) show that self-reported booleans such as `signed`, `sealed` and `legible` are not reliable on their own. A planned hardening step adds an independent, non-model quality screen (for example image-based checks for cropping, blur and signature/seal regions) before a pack can reach PASS. Until then, the operating recommendation is that PASS files with borderline scan quality get a sampling check by a clerk.
+**Takeaway and next step.** The deterministic rules are only as good as the quality signals the model reports. The two auto-approvals (TC22, TC24) show that self-reported booleans such as `signed`, `sealed` and `legible` are not reliable on their own. A planned hardening step adds an independent, non-model quality screen (for example image-based checks for cropping, blur and signature/seal regions) before a pack can reach PASS. The Check block implements the specimen policy, and the reported results describe the supplied synthetic cases. They do not establish correctness for every real admission case. Quality signals such as legibility, signatures and seals can be wrong even when extracted values match. Until an independent quality screen has been validated, a clerk should inspect the income certificate in every PASS pack, rather than using the model’s “legible” flag to decide which packs need inspection. A person confirms every branch, and real deployment requires the applicable state policy and original-document checks.
 
 Steps that stay outside the workflow by design (listed in the workflow's `real` section): confirming certificates on the state e-district portal, confirming birth registration in the civil registration system, measuring distance on the ward map, and final admission after the lottery and physical verification of originals.
 
@@ -144,13 +144,15 @@ Steps that stay outside the workflow by design (listed in the workflow's `real` 
 
 We tested three workflow architectures live on BharatGen Playground (same 7-page synthetic RTE 25% admission packs):
 
-| Architecture | Input split | Model calls / pack | Live BharatGen Playground result | Runnable? | Verdict accuracy |
+| Architecture | Input split | Model calls / pack | Live BharatGen Playground result (author-reported) | Runnable? (author-reported) | Verdict accuracy |
 |---|---|---|---|---|---|
-| **Naive 1-Way** (`workflow/rte25_naive_baseline_v2.json`) | Full 7-page merged PDF (`d1 → e1 → r1`) | 1 Extract (5 credits) | **`HTTP 400`**: *"A question can include up to 4 pages. Each page uses a lot of the model's memory."* (0 credits charged) | **0/24** | N/A (cannot run) |
-| **Naive 2-Way** (`workflow/rte25_naive_2way_v2.json`) | 4+3 pages (`TC01_d1.pdf` + `TC01_d2.pdf`, `e1 → e2 → r1`, no Check block) | 2 Extracts (10 credits) | **`HTTP 409`**: *"This chat has filled the model's context. Compact it to keep going."* on 4-page `TC01_d1.pdf` | **0/6** | N/A (context overflow) |
-| **Flagship 3-Way + 34-Rule Check** (`workflow/rte25_studio_v2.json`) | **2+2+3 pages** (`d1` 2p, `d2` 2p, `d3` 3p) + sequential `e1 → e2 → e3 → c1 → 3-branch Review` | 3 Extracts (15 credits) | **24/24 completed cleanly** (330/1,000 credits remaining) | **24/24** | **21/24 (87.5%)** Review branch (Macro-F1 **0.8279**) / **20/24 (83.3%)** Check summary; **0% false rejection (0/6)**; **0% hard-FAIL auto-approval (0/12)** |
+| **Naive 1-Way** (`workflow/rte25_naive_baseline_v2.json`) | Full 7-page merged PDF (`d1 → e1 → r1`) | 1 Extract (5 credits) | **`HTTP 400`**: *"A question can include up to 4 pages. Each page uses a lot of the model's memory."* (0 credits charged) | Author-reported noncompletion; attempt coverage unverified | N/A (cannot run) |
+| **Naive 2-Way** (`workflow/rte25_naive_2way_v2.json`) | 4+3 pages (`TC01_d1.pdf` + `TC01_d2.pdf`, `e1 → e2 → r1`, no Check block) | 2 Extracts (10 credits) | **`HTTP 409`**: *"This chat has filled the model's context. Compact it to keep going."* on 4-page `TC01_d1.pdf` | Author-reported noncompletion; attempt coverage unverified | N/A (context overflow) |
+| **Flagship 3-Way + Check (30 validation checks + 4 routing calculations)** (`workflow/rte25_studio_v2.json`) | **2+2+3 pages** (`d1` 2p, `d2` 2p, `d3` 3p) + sequential `e1 → e2 → e3 → c1 → 3-branch Review` | 3 Extracts (15 credits) | **24/24 completed cleanly** (330/1,000 credits remaining) | **24/24** | **21/24 (87.5%)** Review branch (Macro-F1 **0.8279**) / **20/24 (83.3%)** Check summary; **0% false rejection (0/6)**; **0% hard-FAIL auto-approval (0/12)** |
 
-**Why this matters:** On BharatGen Playground, naive 1-way (7 pages) hits the hard 4-page per-question limit (`HTTP 400`), and even a 2-way split (4+3 pages) overflows the model's context window on the 4-page part (`HTTP 409`). Splitting the pack into **3 parts of at most 3 pages each (2+2+3)** with sequential extraction and deterministic rules is empirically necessary for reliable end-to-end execution.
+**Why this matters:** The author reports that the seven-page, one-Extract configuration hit the page limit (`HTTP 400`) and that the tested 4+3 configuration encountered context overflow (`HTTP 409`). The pinned release does not include raw baseline-attempt logs, so attempted-case coverage and credit charges are not independently verified. All 24 supplied flagship exports completed with the 2+2+3 configuration. This supports that configuration on these cases; it does not show that every other split or prompt must fail. Because no successful no-Check baseline is available, the accuracy contribution of the validation checks has not been measured.
+
+> **Limit of this comparison:** the baseline outcomes above are author-reported, and the pinned release does not include raw baseline-attempt logs. The table shows that all 24 supplied flagship exports completed with the 2+2+3 configuration; it does not measure how much accuracy the validation checks add over the model alone.
 
 ---
 
@@ -167,7 +169,7 @@ We tested three workflow architectures live on BharatGen Playground (same 7-page
 | `live_runs/rte25_v3/evaluation_summary.json`, `.md` | Strict ground-truth audit |
 | `live_runs/rte25_v3/TC01.png, TC07.png, TC10.png, TC15.png, TC19.png, TC20.png, TC22.png, TC23.png, TC24.png` | Playground screenshots (incl. the three error cases) |
 | `charts/` | Confusion matrix, safety metrics, architecture diagram (300 DPI) |
-| `split_packs_3way/` | Sample flagship inputs for TC01, TC07, TC19, TC20 (`_p1` pages 1–2, `_p2` pages 3–4, `_p3` pages 5–7) |
+| `split_packs_3way/` | **All 24 flagship input packs (72 PDFs, TC01–TC24)**: `_p1` pages 1–2, `_p2` pages 3–4, `_p3` pages 5–7 (the input packs for the 24 live runs. The authors report recovering the original 72 split PDFs without regeneration. Their reported filesystem timestamps precede the live-run timestamps. Per-file hashes for the combined split PDFs were recorded after those runs. The current manifest identifies the 72 files now supplied, and 12 of them match the Git blobs in the pinned public v1.0.0 release. These checks do not independently establish that all 72 files were historically uploaded unchanged; original-file recovery and no-regeneration remain author-reported. Manifest: `split_packs_3way_manifest.sha256`) |
 | `split_packs_2way/` | Naive 2-way inputs for TC01, TC07, TC09, TC14, TC15, TC20 (`_d1` pages 1–4, `_d2` pages 5–7) |
 | `tools/audit_live_v3.py` | Re-computes the audit from the raw exports |
 | `tools/validate_release.py`, `tools/validate_workflow.py` | Schema and Playground-import validation of the shipped workflows and sample packs |
@@ -180,7 +182,8 @@ We tested three workflow architectures live on BharatGen Playground (same 7-page
 
 ```bash
 python3 tools/audit_live_v3.py        # rewrites live_runs/rte25_v3/evaluation_summary.{json,md}
-python3 tools/validate_release.py    # validates workflows and sample packs
+sha256sum -c split_packs_3way_manifest.sha256  # verifies all 72 PDFs (TC01–TC24)
+python3 tools/validate_release.py              # validates workflows and packs
 python3 tools/make_charts.py         # regenerates charts/
 ```
 
